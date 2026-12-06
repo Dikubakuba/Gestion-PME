@@ -1,10 +1,8 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-title>Projets</ion-title>
+
     <ion-buttons slot="end">
-      <ion-button>
-        <ion-icon name="search-outline"></ion-icon>
-      </ion-button>
       <ion-button>
         <ion-icon name="notifications-outline"></ion-icon>
       </ion-button>
@@ -12,23 +10,190 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-header class="ion-no-border">
-  <ion-toolbar>
-    <ion-title>Projets</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="projects-content">
 
+  <!-- EN-TÊTE -->
   <div class="page-heading">
+
     <div>
       <p class="subtitle">GESTION DE L'ENTREPRISE</p>
       <h1>Nos projets</h1>
-      <p class="description">Suivez et gérez les projets d'OUTSOURCED.</p>
+      <p class="description">
+        Suivez et gérez les projets d'OUTSOURCED.
+      </p>
     </div>
+
+    <ion-button
+      class="add-button"
+      (click)="ouvrirFormulaire()">
+
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Nouveau
+
+    </ion-button>
+
   </div>
 
-  <!-- Statistiques dynamiques -->
+  <!-- FORMULAIRE -->
+  <div class="form-container" *ngIf="formulaireOuvert">
+
+    <div class="form-header">
+
+      <div>
+        <h2>
+          {{ projetEnEdition ? 'Modifier le projet' : 'Nouveau projet' }}
+        </h2>
+
+        <p>
+          Renseignez les informations du projet.
+        </p>
+      </div>
+
+      <ion-button
+        fill="clear"
+        color="medium"
+        (click)="fermerFormulaire()">
+
+        <ion-icon name="close-outline"></ion-icon>
+
+      </ion-button>
+
+    </div>
+
+    <form (ngSubmit)="ajouterProjet()">
+
+      <ion-item>
+        <ion-label position="stacked">Nom du projet</ion-label>
+
+        <ion-input
+          name="nom"
+          [(ngModel)]="nouveauProjet.nom"
+          placeholder="Ex : Application mobile"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Description</ion-label>
+
+        <ion-textarea
+          name="description"
+          [(ngModel)]="nouveauProjet.description"
+          placeholder="Décrivez le projet"
+          rows="3"
+          required>
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Équipe responsable</ion-label>
+
+        <ion-input
+          name="equipe"
+          [(ngModel)]="nouveauProjet.equipe"
+          placeholder="Ex : Équipe informatique"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Budget</ion-label>
+
+        <ion-input
+          name="budget"
+          type="number"
+          [(ngModel)]="nouveauProjet.budget"
+          placeholder="Ex : 1500"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Devise</ion-label>
+
+        <ion-select
+          name="devise"
+          [(ngModel)]="nouveauProjet.devise">
+
+          <ion-select-option value="USD">
+            Dollar américain (USD)
+          </ion-select-option>
+
+          <ion-select-option value="CDF">
+            Franc congolais (CDF)
+          </ion-select-option>
+
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Date d'échéance</ion-label>
+
+        <ion-input
+          name="echeance"
+          type="date"
+          [(ngModel)]="nouveauProjet.echeance"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Statut</ion-label>
+
+        <ion-select
+          name="statut"
+          [(ngModel)]="nouveauProjet.statut">
+
+          <ion-select-option value="En attente">
+            En attente
+          </ion-select-option>
+
+          <ion-select-option value="En cours">
+            En cours
+          </ion-select-option>
+
+          <ion-select-option value="Terminé">
+            Terminé
+          </ion-select-option>
+
+          <ion-select-option value="Suspendu">
+            Suspendu
+          </ion-select-option>
+
+        </ion-select>
+      </ion-item>
+
+      <div class="form-actions">
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="medium"
+          type="button"
+          (click)="fermerFormulaire()">
+
+          Annuler
+
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          class="save-button">
+
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+
+          {{ projetEnEdition ? 'Modifier' : 'Enregistrer' }}
+
+        </ion-button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- STATISTIQUES -->
   <div class="stats-grid">
 
     <div class="stat-card">
@@ -57,18 +222,21 @@
 
   </div>
 
-  <!-- Recherche -->
+  <!-- RECHERCHE -->
   <div class="search-box">
+
     <ion-icon name="search-outline"></ion-icon>
 
     <ion-input
-      placeholder="Rechercher un projet..."
+      placeholder="Rechercher un projet ou une équipe..."
       [(ngModel)]="recherche">
     </ion-input>
+
   </div>
 
-  <!-- Filtres -->
+  <!-- FILTRES -->
   <div class="filter-section">
+
     <h2>Liste des projets</h2>
 
     <div class="filter-scroll">
@@ -104,9 +272,10 @@
       </ion-chip>
 
     </div>
+
   </div>
 
-  <!-- Liste dynamique -->
+  <!-- CARTES DES PROJETS -->
   <div
     class="project-card"
     *ngFor="let projet of projetsFiltres">
@@ -117,14 +286,12 @@
         <ion-icon [name]="projet.icone"></ion-icon>
       </div>
 
-      <span class="status"
-        [ngClass]="{
-          'in-progress': projet.statut === 'En cours',
-          'waiting': projet.statut === 'En attente',
-          'completed': projet.statut === 'Terminé',
-          'suspended': projet.statut === 'Suspendu'
-        }">
+      <span
+        class="status"
+        [ngClass]="obtenirCouleurStatut(projet.statut)">
+
         {{ projet.statut }}
+
       </span>
 
     </div>
@@ -136,23 +303,35 @@
     </p>
 
     <div class="project-info">
+
       <span>
         <ion-icon name="person-outline"></ion-icon>
         {{ projet.equipe }}
       </span>
 
-      <span>{{ projet.progression }}%</span>
+      <strong>{{ projet.progression }}%</strong>
+
     </div>
 
-    <ion-progress-bar
-      [value]="projet.progression / 100">
-    </ion-progress-bar>
+    <div class="progress-edit">
+
+      <ion-range
+        min="0"
+        max="100"
+        step="5"
+        [value]="projet.progression"
+        (ionChange)="mettreAJourProgression(projet, $event)">
+      </ion-range>
+
+      <span>{{ projet.progression }}%</span>
+
+    </div>
 
     <div class="project-footer">
 
       <span>
         <ion-icon name="calendar-outline"></ion-icon>
-        {{ projet.echeance }}
+        {{ projet.echeance | date:'dd/MM/yyyy' }}
       </span>
 
       <strong>
@@ -161,13 +340,62 @@
 
     </div>
 
+    <!-- ACTIONS -->
+    <div class="project-actions">
+
+      <ion-button
+        fill="outline"
+        size="small"
+        color="primary"
+        (click)="modifierProjet(projet)">
+
+        <ion-icon name="create-outline" slot="start"></ion-icon>
+        Modifier
+
+      </ion-button>
+
+      <ion-button
+        fill="outline"
+        size="small"
+        color="warning"
+        (click)="suspendreProjet(projet)">
+
+        <ion-icon
+          [name]="projet.statut === 'Suspendu' ? 'play-outline' : 'pause-outline'"
+          slot="start">
+        </ion-icon>
+
+        {{ projet.statut === 'Suspendu' ? 'Reprendre' : 'Suspendre' }}
+
+      </ion-button>
+
+      <ion-button
+        fill="clear"
+        size="small"
+        color="danger"
+        (click)="supprimerProjet(projet.id)">
+
+        <ion-icon name="trash-outline"></ion-icon>
+
+      </ion-button>
+
+    </div>
+
   </div>
 
-  <!-- Aucun résultat -->
-  <div class="empty-state" *ngIf="projetsFiltres.length === 0">
+  <!-- AUCUN RÉSULTAT -->
+  <div
+    class="empty-state"
+    *ngIf="projetsFiltres.length === 0">
+
     <ion-icon name="folder-open-outline"></ion-icon>
+
     <h3>Aucun projet trouvé</h3>
-    <p>Essayez une autre recherche ou un autre filtre.</p>
+
+    <p>
+      Essayez une autre recherche ou un autre filtre.
+    </p>
+
   </div>
 
 </ion-content>
