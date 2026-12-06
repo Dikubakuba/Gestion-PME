@@ -1,0 +1,173 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Projets</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="search-outline"></ion-icon>
+      </ion-button>
+      <ion-button>
+        <ion-icon name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Projets</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="projects-content">
+
+  <div class="page-heading">
+    <div>
+      <p class="subtitle">GESTION DE L'ENTREPRISE</p>
+      <h1>Nos projets</h1>
+      <p class="description">Suivez et gérez les projets d'OUTSOURCED.</p>
+    </div>
+  </div>
+
+  <!-- Statistiques dynamiques -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span class="stat-label">Total projets</span>
+      <strong>{{ totalProjets }}</strong>
+      <small>Tous les projets</small>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">En cours</span>
+      <strong>{{ projetsEnCours }}</strong>
+      <small class="blue">Projets actifs</small>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">En attente</span>
+      <strong>{{ projetsEnAttente }}</strong>
+      <small class="orange">À valider</small>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Terminés</span>
+      <strong>{{ projetsTermines }}</strong>
+      <small class="green">Réalisés</small>
+    </div>
+
+  </div>
+
+  <!-- Recherche -->
+  <div class="search-box">
+    <ion-icon name="search-outline"></ion-icon>
+
+    <ion-input
+      placeholder="Rechercher un projet..."
+      [(ngModel)]="recherche">
+    </ion-input>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filter-section">
+    <h2>Liste des projets</h2>
+
+    <div class="filter-scroll">
+
+      <ion-chip
+        [color]="filtreActif === 'Tous' ? 'primary' : 'medium'"
+        (click)="changerFiltre('Tous')">
+        <ion-label>Tous</ion-label>
+      </ion-chip>
+
+      <ion-chip
+        [color]="filtreActif === 'En cours' ? 'primary' : 'medium'"
+        (click)="changerFiltre('En cours')">
+        <ion-label>En cours</ion-label>
+      </ion-chip>
+
+      <ion-chip
+        [color]="filtreActif === 'En attente' ? 'primary' : 'medium'"
+        (click)="changerFiltre('En attente')">
+        <ion-label>En attente</ion-label>
+      </ion-chip>
+
+      <ion-chip
+        [color]="filtreActif === 'Terminé' ? 'primary' : 'medium'"
+        (click)="changerFiltre('Terminé')">
+        <ion-label>Terminés</ion-label>
+      </ion-chip>
+
+      <ion-chip
+        [color]="filtreActif === 'Suspendu' ? 'primary' : 'medium'"
+        (click)="changerFiltre('Suspendu')">
+        <ion-label>Suspendus</ion-label>
+      </ion-chip>
+
+    </div>
+  </div>
+
+  <!-- Liste dynamique -->
+  <div
+    class="project-card"
+    *ngFor="let projet of projetsFiltres">
+
+    <div class="project-top">
+
+      <div class="project-icon">
+        <ion-icon [name]="projet.icone"></ion-icon>
+      </div>
+
+      <span class="status"
+        [ngClass]="{
+          'in-progress': projet.statut === 'En cours',
+          'waiting': projet.statut === 'En attente',
+          'completed': projet.statut === 'Terminé',
+          'suspended': projet.statut === 'Suspendu'
+        }">
+        {{ projet.statut }}
+      </span>
+
+    </div>
+
+    <h3>{{ projet.nom }}</h3>
+
+    <p class="project-description">
+      {{ projet.description }}
+    </p>
+
+    <div class="project-info">
+      <span>
+        <ion-icon name="person-outline"></ion-icon>
+        {{ projet.equipe }}
+      </span>
+
+      <span>{{ projet.progression }}%</span>
+    </div>
+
+    <ion-progress-bar
+      [value]="projet.progression / 100">
+    </ion-progress-bar>
+
+    <div class="project-footer">
+
+      <span>
+        <ion-icon name="calendar-outline"></ion-icon>
+        {{ projet.echeance }}
+      </span>
+
+      <strong>
+        {{ projet.budget | number:'1.0-0' }} {{ projet.devise }}
+      </strong>
+
+    </div>
+
+  </div>
+
+  <!-- Aucun résultat -->
+  <div class="empty-state" *ngIf="projetsFiltres.length === 0">
+    <ion-icon name="folder-open-outline"></ion-icon>
+    <h3>Aucun projet trouvé</h3>
+    <p>Essayez une autre recherche ou un autre filtre.</p>
+  </div>
+
+</ion-content>
