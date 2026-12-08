@@ -1,13 +1,80 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>tab4</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">tab4</ion-title>
-    </ion-toolbar>
-  </ion-header>
-</ion-content>
+<ion-header class="ion-no-border"
+  ><ion-toolbar
+    ><ion-title>Équipe</ion-title
+    ><ion-buttons slot="end"
+      ><ion-button aria-label="Ajouter un collaborateur"
+        ><ion-icon
+          name="person-add-outline"
+        ></ion-icon></ion-button></ion-buttons></ion-toolbar
+></ion-header>
+<ion-content
+  ><main class="page-shell">
+    <header class="page-intro">
+      <div>
+        <span class="eyebrow">VOTRE CAPITAL HUMAIN</span>
+        <h1>Une équipe, un objectif.</h1>
+        <p>Retrouvez les personnes et les expertises de votre entreprise.</p>
+      </div>
+      <ion-button class="primary-button" (click)="ouvrirInvitation()"
+        ><ion-icon name="person-add-outline" slot="start"></ion-icon
+        >Inviter</ion-button
+      >
+    </header>
+    <form class="invite-form" *ngIf="invitationOuverte" (ngSubmit)="inviter()">
+      <div class="section-title"><div><h2>Inviter un collaborateur</h2><p>Ajoutez-le à votre annuaire local.</p></div><ion-button fill="clear" type="button" (click)="invitationOuverte = false"><ion-icon name="close-outline"></ion-icon></ion-button></div>
+      <ion-item><ion-label position="stacked">Nom complet</ion-label><ion-input name="nom" [(ngModel)]="nouveau.nom" required></ion-input></ion-item>
+      <ion-item><ion-label position="stacked">Adresse e-mail</ion-label><ion-input name="email" type="email" [(ngModel)]="nouveau.email" required></ion-input></ion-item>
+      <ion-item><ion-label position="stacked">Rôle</ion-label><ion-input name="role" [(ngModel)]="nouveau.role" required></ion-input></ion-item>
+      <ion-item><ion-label position="stacked">Équipe</ion-label><ion-input name="equipe" [(ngModel)]="nouveau.equipe" required></ion-input></ion-item>
+      <ion-button class="primary-button" expand="block" type="submit">Ajouter à l’équipe</ion-button>
+    </form>
+    <section class="team-summary">
+      <div><strong>{{ membres.length }}</strong><span>Collaborateurs listés</span></div>
+      <div><strong>{{ equipes.length }}</strong><span>Équipes</span></div>
+      <div><strong>{{ membresActifs }}</strong><span>En activité</span></div>
+    </section>
+    <div class="team-toolbar">
+      <h2>Collaborateurs</h2>
+      <ion-searchbar
+        [(ngModel)]="recherche"
+        placeholder="Rechercher une personne"
+        [debounce]="150"
+        aria-label="Rechercher un collaborateur"
+      ></ion-searchbar>
+    </div>
+    <section class="member-list">
+      <article class="member-card" *ngFor="let member of membresFiltres">
+        <div class="avatar" [style.background]="member.couleur">
+          {{ member.initiales }}
+        </div>
+        <div class="member-info">
+          <strong>{{ member.nom }}</strong><span>{{ member.role }}</span
+          ><small>{{ member.equipe }}</small>
+        </div>
+        <span class="presence" [class.offline]="!member.actif"
+          ><i></i>{{ member.actif ? 'En ligne' : 'Absent' }}</span
+        ><ion-button fill="clear" aria-label="Plus d’options"
+          ><ion-icon name="ellipsis-horizontal"></ion-icon
+        ></ion-button>
+      </article>
+    </section>
+    <section class="panel departments">
+      <div class="section-title">
+        <div>
+          <h2>Équipes & services</h2>
+          <p>Une vue synthétique de votre organisation</p>
+        </div>
+      </div>
+      <div class="department" *ngFor="let equipe of equipes">
+        <span class="department-icon"
+          ><ion-icon [name]="equipe.icone"></ion-icon
+        ></span>
+        <div>
+          <strong>{{ equipe.nom }}</strong
+          ><small>{{ equipe.responsable }}</small>
+        </div>
+        <span class="count">{{ equipe.effectif }} pers.</span
+        ><ion-icon name="chevron-forward-outline"></ion-icon>
+      </div>
+    </section></main
+></ion-content>

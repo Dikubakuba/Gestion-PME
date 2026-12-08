@@ -25,13 +25,13 @@
     <section class="welcome-section">
       <div>
         <p class="date-label">ESPACE DE DIRECTION</p>
-        <h1>Bonjour, Directeur 👋</h1>
+        <h1>Bonjour, Amina 👋</h1>
         <p class="welcome-text">
           Voici la situation de votre entreprise.
         </p>
       </div>
 
-      <div class="profile-avatar">D</div>
+      <div class="profile-avatar" aria-label="Profil d’Amina Mukendi">AM</div>
     </section>
 
     <!-- INDICATEUR GLOBAL -->
@@ -76,7 +76,7 @@
             <ion-icon name="trending-up-outline"></ion-icon>
           </div>
           <p>Recettes</p>
-          <h3>8 450 $</h3>
+          <h3>{{ recettes | number:'1.0-0' }} $</h3>
           <span class="stat-info">Ce mois</span>
         </div>
 
@@ -85,7 +85,7 @@
             <ion-icon name="briefcase-outline"></ion-icon>
           </div>
           <p>Projets actifs</p>
-          <h3>08</h3>
+          <h3>{{ projetsActifs | number:'2.0-0' }}</h3>
           <span class="stat-info">En cours d'exécution</span>
         </div>
 
@@ -106,7 +106,7 @@
 
       <div class="section-heading">
         <h3>Projets récents</h3>
-        <ion-button fill="clear" size="small">
+        <ion-button fill="clear" size="small" routerLink="/tabs/tab2" aria-label="Afficher tous les projets">
           Voir tout
         </ion-button>
       </div>

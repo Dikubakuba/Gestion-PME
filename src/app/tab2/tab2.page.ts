@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AlertController, ToastController } from '@ionic/angular/lazy';
 
 interface Projet {
   id: number;
@@ -9,7 +10,7 @@ interface Projet {
   budget: number;
   devise: string;
   echeance: string;
-  statut: string;
+  statut: 'En attente' | 'En cours' | 'Terminé' | 'Suspendu';
   icone: string;
 }
 
@@ -28,7 +29,8 @@ export class Tab2Page {
   projetEnEdition = false;
   projetSelectionneId: number | null = null;
 
-  projets: Projet[] = [
+  private readonly cleStockage = 'outsourced.projets.v1';
+  private readonly projetsInitiaux: Projet[] = [
     {
       id: 1,
       nom: 'Développement OUTSOURCED',
@@ -78,6 +80,9 @@ export class Tab2Page {
       icone: 'phone-portrait-outline'
     }
   ];
+  projets: Projet[] = this.chargerProjets();
+
+  constructor(private alertController: AlertController, private toastController: ToastController) {}
 
   nouveauProjet: Projet = this.creerProjetVide();
 
@@ -107,8 +112,9 @@ export class Tab2Page {
         projet.statut === this.filtreActif;
 
       const correspondRecherche =
-        projet.nom.toLowerCase().includes(this.recherche.toLowerCase()) ||
-        projet.equipe.toLowerCase().includes(this.recherche.toLowerCase());
+        `${projet.nom} ${projet.description} ${projet.equipe}`
+          .toLocaleLowerCase()
+          .includes(this.recherche.trim().toLocaleLowerCase());
 
       return correspondStatut && correspondRecherche;
     });
@@ -157,7 +163,7 @@ export class Tab2Page {
 
   // Enregistrement du formulaire
 
-  ajouterProjet(): void {
+  async ajouterProjet(): Promise<void> {
 
     if (
       !this.nouveauProjet.nom.trim() ||
@@ -166,7 +172,7 @@ export class Tab2Page {
       !this.nouveauProjet.echeance ||
       Number(this.nouveauProjet.budget) <= 0
     ) {
-      alert('Veuillez remplir correctement tous les champs.');
+      await this.afficherToast('Renseignez les champs obligatoires et un budget supérieur à zéro.', 'warning');
       return;
     }
 
@@ -183,10 +189,11 @@ export class Tab2Page {
     };
 
     this.projets.unshift(projet);
+    this.sauvegarderProjets();
 
     this.fermerFormulaire();
 
-    alert('Projet ajouté avec succès !');
+    await this.afficherToast('Le projet a été ajouté.', 'success');
   }
 
   // Modification d'un projet
@@ -218,29 +225,35 @@ export class Tab2Page {
       budget: Number(this.nouveauProjet.budget),
       progression: Number(this.nouveauProjet.progression)
     };
+    this.projets = [...this.projets];
+    this.sauvegarderProjets();
 
     this.fermerFormulaire();
 
-    alert('Projet modifié avec succès !');
+    void this.afficherToast('Les modifications ont été enregistrées.', 'success');
   }
 
   // Suppression d'un projet
 
-  supprimerProjet(id: number): void {
-
-    const confirmation = confirm(
-      'Voulez-vous vraiment supprimer ce projet ?'
-    );
-
-    if (!confirmation) {
-      return;
-    }
+  async supprimerProjet(id: number): Promise<void> {
+    const projet = this.projets.find(item => item.id === id);
+    const confirmation = await this.alertController.create({
+      header: 'Supprimer ce projet ?',
+      message: `« ${projet?.nom ?? 'Ce projet'} » sera retiré de votre espace.`,
+      buttons: [
+        { text: 'Annuler', role: 'cancel' },
+        { text: 'Supprimer', role: 'destructive' }
+      ]
+    });
+    await confirmation.present();
+    const { role } = await confirmation.onDidDismiss();
+    if (role !== 'destructive') return;
 
     this.projets = this.projets.filter(
       projet => projet.id !== id
     );
-
-    alert('Projet supprimé avec succès !');
+    this.sauvegarderProjets();
+    await this.afficherToast('Le projet a été supprimé.', 'success');
   }
 
   // Modification de la progression
@@ -260,6 +273,8 @@ export class Tab2Page {
     } else if (projet.statut === 'Terminé') {
       projet.statut = 'En cours';
     }
+    this.projets = [...this.projets];
+    this.sauvegarderProjets();
   }
 
   // Suspension et reprise
@@ -271,6 +286,31 @@ export class Tab2Page {
     } else {
       projet.statut = 'Suspendu';
     }
+    this.projets = [...this.projets];
+    this.sauvegarderProjets();
+  }
+
+  private chargerProjets(): Projet[] {
+    try {
+      const donnees = localStorage.getItem(this.cleStockage);
+      if (donnees) {
+        const parsed: unknown = JSON.parse(donnees);
+        return Array.isArray(parsed) ? parsed as Projet[] : [...this.projetsInitiaux];
+      }
+      localStorage.setItem(this.cleStockage, JSON.stringify(this.projetsInitiaux));
+      return [...this.projetsInitiaux];
+    } catch {
+      return [...this.projetsInitiaux];
+    }
+  }
+
+  private sauvegarderProjets(): void {
+    try { localStorage.setItem(this.cleStockage, JSON.stringify(this.projets)); } catch { /* stockage local indisponible */ }
+  }
+
+  private async afficherToast(message: string, couleur: 'success' | 'warning'): Promise<void> {
+    const toast = await this.toastController.create({ message, duration: 2400, position: 'bottom', color: couleur });
+    await toast.present();
   }
 
   // Gestion de la couleur du statut

@@ -2,6 +2,8 @@
   --background: #f5f7fb;
 }
 
+.projects-content { --padding-bottom: 8px; }
+
 ion-toolbar {
   --background: #ffffff;
   --color: #172033;
@@ -124,7 +126,10 @@ ion-title {
   overflow-x: auto;
   gap: 5px;
   padding-bottom: 8px;
+  scrollbar-width: none;
 }
+
+.filter-scroll::-webkit-scrollbar { display: none; }
 
 .filter-scroll ion-chip {
   flex-shrink: 0;
@@ -138,7 +143,10 @@ ion-title {
   background: #ffffff;
   border-radius: 17px;
   box-shadow: 0 4px 18px rgba(30, 50, 90, 0.04);
+  transition: transform .18s ease, box-shadow .18s ease;
 }
+
+.project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30, 50, 90, .08); }
 
 .project-top {
   display: flex;
@@ -270,7 +278,10 @@ ion-title {
   background: #ffffff;
   border-radius: 18px;
   box-shadow: 0 5px 20px rgba(30, 50, 90, 0.07);
+  animation: reveal .18s ease-out;
 }
+
+@keyframes reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
 .form-header {
   display: flex;
@@ -356,3 +367,5 @@ ion-title {
     margin-right: auto;
   }
 }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

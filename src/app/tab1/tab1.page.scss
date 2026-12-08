@@ -40,6 +40,8 @@ ion-toolbar {
   color: #172554;
 }
 
+.brand h2 { letter-spacing: .45px; }
+
 .brand span {
   color: #8792a7;
   font-size: 10px;
@@ -65,6 +67,8 @@ ion-toolbar {
 .dashboard-container {
   padding: 20px 17px;
 }
+
+.dashboard-container { max-width: 850px; margin: 0 auto; }
 
 .welcome-section {
   display: flex;
@@ -198,7 +202,11 @@ ion-toolbar {
   padding: 14px;
   border-radius: 16px;
   min-width: 0;
+  box-shadow: 0 5px 18px rgba(30, 50, 90, .025);
+  transition: transform .18s ease, box-shadow .18s ease;
 }
+
+.stat-card:hover, .project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30, 50, 90, .08); }
 
 .stat-icon {
   width: 34px;
@@ -387,4 +395,8 @@ ion-toolbar {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
