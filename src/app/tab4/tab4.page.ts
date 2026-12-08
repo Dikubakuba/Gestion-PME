@@ -113,7 +113,7 @@ export class Tab4Page {
         nom: 'Manasse Kavuanda',
         email: 'manassekd@outsourced.cd',
         initiales: 'MK',
-        role: 'Directrice générale',
+        role: 'CEO Outsourced',
         equipe: 'Direction',
         couleur: '#e8eaff',
         actif: true,
