@@ -2,12 +2,17 @@ import { Component } from '@angular/core';
 import { AlertController, ToastController } from '@ionic/angular/lazy';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
+import { ThemeService } from '../theme/theme.service';
 interface MenuItem { titre: string; description: string; icone: string; couleur: string; fond: string; }
 @Component({ selector: 'app-tab5', templateUrl: './tab5.page.html', styleUrls: ['./tab5.page.scss'], standalone: false })
 export class Tab5Page {
   notificationsEnabled = true;
-  constructor(private auth: AuthService, private router: Router, private alerts: AlertController, private toasts: ToastController) {}
+  constructor(private auth: AuthService, private router: Router, private alerts: AlertController, private toasts: ToastController, readonly themeService: ThemeService) {}
   get user() { return this.auth.user; }
+
+  basculerTheme(): void {
+    this.themeService.setTheme(this.themeService.isDark ? 'light' : 'dark');
+  }
 
   async agir(titre: string): Promise<void> {
     if (titre === 'Notifications') {

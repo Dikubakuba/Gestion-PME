@@ -21,15 +21,51 @@
       >
     </header>
     <form class="invite-form" *ngIf="invitationOuverte" (ngSubmit)="inviter()">
-      <div class="section-title"><div><h2>Inviter un collaborateur</h2><p>Ajoutez-le à votre annuaire local.</p></div><ion-button fill="clear" type="button" (click)="invitationOuverte = false"><ion-icon name="close-outline"></ion-icon></ion-button></div>
-      <ion-item><ion-label position="stacked">Nom complet</ion-label><ion-input name="nom" [(ngModel)]="nouveau.nom" required></ion-input></ion-item>
-      <ion-item><ion-label position="stacked">Adresse e-mail</ion-label><ion-input name="email" type="email" [(ngModel)]="nouveau.email" required></ion-input></ion-item>
-      <ion-item><ion-label position="stacked">Rôle</ion-label><ion-input name="role" [(ngModel)]="nouveau.role" required></ion-input></ion-item>
-      <ion-item><ion-label position="stacked">Équipe</ion-label><ion-input name="equipe" [(ngModel)]="nouveau.equipe" required></ion-input></ion-item>
-      <ion-button class="primary-button" expand="block" type="submit">Ajouter à l’équipe</ion-button>
+      <div class="section-title">
+        <div>
+          <h2>Inviter un collaborateur</h2>
+          <p>Ajoutez-le à votre annuaire local.</p>
+        </div>
+        <ion-button
+          fill="clear"
+          type="button"
+          (click)="invitationOuverte = false"
+          ><ion-icon name="close-outline"></ion-icon
+        ></ion-button>
+      </div>
+      <ion-item
+        ><ion-label position="stacked">Nom complet</ion-label
+        ><ion-input name="nom" [(ngModel)]="nouveau.nom" required></ion-input
+      ></ion-item>
+      <ion-item
+        ><ion-label position="stacked">Adresse e-mail</ion-label
+        ><ion-input
+          name="email"
+          type="email"
+          [(ngModel)]="nouveau.email"
+          required
+        ></ion-input
+      ></ion-item>
+      <ion-item
+        ><ion-label position="stacked">Rôle</ion-label
+        ><ion-input name="role" [(ngModel)]="nouveau.role" required></ion-input
+      ></ion-item>
+      <ion-item
+        ><ion-label position="stacked">Équipe</ion-label
+        ><ion-input
+          name="equipe"
+          [(ngModel)]="nouveau.equipe"
+          required
+        ></ion-input
+      ></ion-item>
+      <ion-button class="primary-button" expand="block" type="submit"
+        >Ajouter à l’équipe</ion-button
+      >
     </form>
     <section class="team-summary">
-      <div><strong>{{ membres.length }}</strong><span>Collaborateurs listés</span></div>
+      <div>
+        <strong>{{ membres.length }}</strong><span>Collaborateurs listés</span>
+      </div>
       <div><strong>{{ equipes.length }}</strong><span>Équipes</span></div>
       <div><strong>{{ membresActifs }}</strong><span>En activité</span></div>
     </section>

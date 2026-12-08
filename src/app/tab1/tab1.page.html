@@ -2,17 +2,26 @@
   <ion-toolbar>
     <div class="topbar">
       <div class="brand">
-        <div class="brand-logo">O</div>
+        <div class="brand-logo"><img src="assets/icon/logo.jpeg" alt="Logo OUTSOURCED"></div>
         <div>
           <h2>OUTSOURCED</h2>
           <span>Business management</span>
         </div>
       </div>
 
-      <ion-button fill="clear" class="notification-btn">
-        <ion-icon name="notifications-outline"></ion-icon>
-        <span class="notification-dot"></span>
-      </ion-button>
+      <div class="header-actions">
+        <ion-button
+          fill="clear"
+          class="theme-toggle"
+          (click)="basculerTheme()"
+          [attr.aria-label]="themeService.isDark ? 'Activer le mode clair' : 'Activer le mode sombre'">
+          <ion-icon [name]="themeService.isDark ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" class="notification-btn" aria-label="Notifications">
+          <ion-icon name="notifications-outline"></ion-icon>
+          <span class="notification-dot"></span>
+        </ion-button>
+      </div>
     </div>
   </ion-toolbar>
 </ion-header>
@@ -25,7 +34,7 @@
     <section class="welcome-section">
       <div>
         <p class="date-label">ESPACE DE DIRECTION</p>
-        <h1>Bonjour, Amina 👋</h1>
+        <h1>Bonjour, {{ Users[0] }} 👋</h1>
         <p class="welcome-text">
           Voici la situation de votre entreprise.
         </p>

@@ -35,3 +35,174 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 /* The product interface uses a consistent light palette on every device. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, app-root { min-width: 0; width: 100%; }
+body { overflow-x: hidden; }
+@media (max-width: 900px) {
+  .login-layout { grid-template-columns: minmax(0, 1fr); }
+  .login-story { min-height: auto; }
+  .login-panel { min-width: 0; }
+}
+@media (max-width: 760px) {
+  .login-layout { min-height: 100dvh; }
+}
+@media (max-width: 380px) {
+  .login-story { padding: 18px 16px 20px !important; }
+  .story-copy { padding: 30px 0 22px !important; }
+  .story-copy h1 { font-size: clamp(29px, 9vw, 34px) !important; }
+  .story-proof { grid-template-columns: 1fr !important; }
+  .login-panel { padding: 26px 16px 34px !important; }
+  .login-card h2 { font-size: 24px !important; }
+  .demo-credentials { flex-wrap: wrap; }
+}
+@media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) {
+  .login-story { padding-top: 14px !important; padding-bottom: 14px !important; }
+  .story-copy { padding-top: 18px !important; padding-bottom: 14px !important; }
+  .story-proof { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin-top: 12px !important; }
+  .login-panel { padding-top: 22px !important; padding-bottom: 22px !important; }
+}
+@media (min-width: 1024px) {
+  app-tabs ion-content { --padding-start: 80px; }
+}
+
+html.theme-dark body,
+html.theme-dark ion-app {
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+html.theme-dark app-root ion-content {
+  --background: var(--app-background);
+  --color: var(--app-text);
+}
+
+html.theme-dark app-root ion-header ion-toolbar {
+  --background: #121e30;
+  --color: var(--app-text);
+  --border-color: var(--app-line);
+}
+
+html.theme-dark app-root ion-title,
+html.theme-dark app-root .page-intro h1,
+html.theme-dark app-root .welcome-section h1,
+html.theme-dark app-root .section-heading h3,
+html.theme-dark app-root .section-title h2,
+html.theme-dark app-root .team-toolbar h2,
+html.theme-dark app-root .project-card h3,
+html.theme-dark app-root .project-card h4,
+html.theme-dark app-root .stat-card h3,
+html.theme-dark app-root .metric-card strong,
+html.theme-dark app-root .transaction-main strong,
+html.theme-dark app-root .department strong,
+html.theme-dark app-root .member-info strong,
+html.theme-dark app-root .profile-card strong,
+html.theme-dark app-root .menu-copy strong,
+html.theme-dark app-root .form-header h2 {
+  color: var(--app-text);
+}
+
+html.theme-dark app-root .page-intro p,
+html.theme-dark app-root .welcome-text,
+html.theme-dark app-root .section-heading span,
+html.theme-dark app-root .stat-card p,
+html.theme-dark app-root .stat-info,
+html.theme-dark app-root .project-card > p,
+html.theme-dark app-root .project-description,
+html.theme-dark app-root .project-info,
+html.theme-dark app-root .project-footer,
+html.theme-dark app-root .team-summary span,
+html.theme-dark app-root .member-info span,
+html.theme-dark app-root .member-info small,
+html.theme-dark app-root .department small,
+html.theme-dark app-root .department .count,
+html.theme-dark app-root .transaction-main small,
+html.theme-dark app-root .section-title p,
+html.theme-dark app-root .menu-copy small,
+html.theme-dark app-root .profile-card span,
+html.theme-dark app-root .app-footer,
+html.theme-dark app-root .form-header p,
+html.theme-dark app-root .stat-label {
+  color: var(--app-muted);
+}
+
+html.theme-dark app-root .stat-card,
+html.theme-dark app-root .project-card,
+html.theme-dark app-root .metric-card,
+html.theme-dark app-root .panel,
+html.theme-dark app-root .team-summary,
+html.theme-dark app-root .member-card,
+html.theme-dark app-root .profile-card,
+html.theme-dark app-root .invite-form,
+html.theme-dark app-root .form-container,
+html.theme-dark app-root .search-box,
+html.theme-dark app-root .entry-form,
+html.theme-dark app-root .demo-box,
+html.theme-dark app-root .input-wrap {
+  border-color: var(--app-line);
+  background-color: var(--app-surface);
+  color: var(--app-text);
+}
+
+html.theme-dark app-root .search-box,
+html.theme-dark app-root .input-wrap,
+html.theme-dark app-root .form-container ion-item,
+html.theme-dark app-root .invite-form ion-item,
+html.theme-dark app-root .entry-form ion-item,
+html.theme-dark app-root .drawer-close {
+  --background: var(--app-surface-alt);
+  background-color: var(--app-surface-alt);
+  color: var(--app-text);
+}
+
+html.theme-dark app-root ion-item {
+  --background: var(--app-surface-alt);
+  --color: var(--app-text);
+  --border-color: var(--app-line);
+}
+
+html.theme-dark app-root ion-input,
+html.theme-dark app-root ion-textarea,
+html.theme-dark app-root ion-select,
+html.theme-dark app-root ion-searchbar {
+  --color: var(--app-text);
+  --placeholder-color: var(--app-muted);
+  --background: var(--app-surface-alt);
+}
+
+html.theme-dark app-root .project-actions,
+html.theme-dark app-root .activity-item,
+html.theme-dark app-root .transaction,
+html.theme-dark app-root .department,
+html.theme-dark app-root .menu-row,
+html.theme-dark app-root .team-summary div {
+  border-color: var(--app-line);
+}
+
+html.theme-dark app-root .status.in-progress,
+html.theme-dark app-root .status.ongoing { background: #173b36; color: #8ce0b4; }
+html.theme-dark app-root .status.waiting { background: #45331e; color: #f1bf74; }
+html.theme-dark app-root .status.completed { background: #173b36; color: #8ce0b4; }
+html.theme-dark app-root .status.suspended { background: #482b32; color: #f0a0aa; }
+html.theme-dark app-root .project-icon,
+html.theme-dark app-root .department-icon { background: #243552; color: #a9bcff; }
+html.theme-dark app-root .progress-track,
+html.theme-dark app-root .spending-track { background: #2a3950; }
+html.theme-dark app-root .desktop-drawer { background: #121e30; }
+html.theme-dark app-root .theme-action { background: #243552; color: #a9bcff; }
+html.theme-dark app-root .drawer-header { border-color: var(--app-line); }
+html.theme-dark app-root .drawer-brand-copy strong,
+html.theme-dark app-root .drawer-nav a { color: var(--app-text); }
+html.theme-dark app-root .drawer-nav a:hover,
+html.theme-dark app-root .drawer-nav a.active { background: #243552; color: #a9bcff; }
+html.theme-dark app-root .login-panel,
+html.theme-dark app-root .login-card h2 { color: var(--app-text); }
+html.theme-dark app-root .demo-credentials { background: var(--app-surface-alt); }
+html.theme-dark app-root .demo-credentials code { color: var(--app-text); }
+html.theme-dark app-root .login-intro,
+html.theme-dark app-root .demo-box > p { color: var(--app-muted); }
+html.theme-dark app-root .custom-tab-bar { --background: #121e30; --border: 1px solid var(--app-line); }
+html.theme-dark app-root .theme-toggle { --color: #b9c9ff; color: #b9c9ff; }
+html.theme-dark app-root ion-alert,
+html.theme-dark app-root ion-toast,
+html.theme-dark app-root ion-popover { --background: var(--app-surface); --color: var(--app-text); }

@@ -1,4 +1,56 @@
-<ion-tabs>
+<ion-tabs (keydown.escape)="fermerMenu()">
+
+  <button
+    type="button"
+    class="desktop-menu-toggle"
+    aria-label="Ouvrir le menu de navigation"
+    aria-controls="desktop-navigation"
+    [attr.aria-expanded]="menuOuvert"
+    (click)="basculerMenu()">
+    <ion-icon name="menu-outline"></ion-icon>
+  </button>
+
+  <button
+    type="button"
+    class="desktop-menu-backdrop"
+    [class.is-open]="menuOuvert"
+    aria-label="Fermer le menu de navigation"
+    tabindex="-1"
+    (click)="fermerMenu()">
+  </button>
+
+  <aside
+    id="desktop-navigation"
+    class="desktop-drawer"
+    [class.is-open]="menuOuvert"
+    [attr.aria-hidden]="!menuOuvert"
+    (keydown.escape)="fermerMenu()">
+    <div class="drawer-header">
+      <span class="drawer-brand-mark"><img src="assets/icon/logo.jpeg" alt=""></span>
+      <span class="drawer-brand-copy"><strong>OUTSOURCED</strong><small>GESTION PME</small></span>
+      <button type="button" class="drawer-close" aria-label="Fermer le menu" (click)="fermerMenu()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navigation principale">
+      <a routerLink="/tabs/tab1" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="fermerMenu()">
+        <ion-icon name="home-outline"></ion-icon><span>Accueil</span>
+      </a>
+      <a routerLink="/tabs/tab2" routerLinkActive="active" (click)="fermerMenu()">
+        <ion-icon name="briefcase-outline"></ion-icon><span>Projets</span>
+      </a>
+      <a routerLink="/tabs/tab3" routerLinkActive="active" (click)="fermerMenu()">
+        <ion-icon name="wallet-outline"></ion-icon><span>Finances</span>
+      </a>
+      <a routerLink="/tabs/tab4" routerLinkActive="active" (click)="fermerMenu()">
+        <ion-icon name="people-outline"></ion-icon><span>Équipe</span>
+      </a>
+      <a routerLink="/tabs/tab5" routerLinkActive="active" (click)="fermerMenu()">
+        <ion-icon name="grid-outline"></ion-icon><span>Plus</span>
+      </a>
+    </nav>
+  </aside>
 
   <ion-tab-bar slot="bottom" class="custom-tab-bar">
 

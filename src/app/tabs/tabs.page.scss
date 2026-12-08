@@ -11,6 +11,7 @@
 ion-tab-button {
   --color: #929caf;
   --color-selected: #315bd6;
+  min-width: 0;
 
   font-size: 10px;
   font-weight: 600;
@@ -27,3 +28,82 @@ ion-tab-button.tab-selected {
 }
 
 ion-tab-button.tab-selected ion-icon { transform: translateY(-1px); }
+
+.desktop-menu-toggle,
+.desktop-menu-backdrop,
+.desktop-drawer { display: none; }
+
+@media (min-width: 1024px) {
+  .custom-tab-bar {
+    display: none;
+  }
+
+  .desktop-menu-toggle {
+    position: fixed;
+    z-index: 1002;
+    top: 50%;
+    left: 14px;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 1px solid #e5eaf3;
+    border-radius: 15px;
+    background: #fff;
+    color: #315bd6;
+    box-shadow: 0 8px 24px rgba(30, 50, 90, .12);
+    cursor: pointer;
+  }
+
+  .desktop-menu-toggle ion-icon { font-size: 23px; }
+
+  .desktop-menu-backdrop {
+    position: fixed;
+    z-index: 1003;
+    inset: 0;
+    display: block;
+    visibility: hidden;
+    border: 0;
+    background: rgba(20, 32, 55, .32);
+    opacity: 0;
+    transition: opacity .22s ease, visibility .22s ease;
+  }
+
+  .desktop-menu-backdrop.is-open { visibility: visible; opacity: 1; }
+
+  .desktop-drawer {
+    position: fixed;
+    z-index: 1004;
+    inset: 0 auto 0 0;
+    display: block;
+    width: min(310px, 86vw);
+    padding: 26px 18px;
+    background: #fff;
+    box-shadow: 16px 0 44px rgba(20, 32, 55, .18);
+    transform: translateX(-105%);
+    transition: transform .25s cubic-bezier(.2,.75,.25,1);
+    visibility: hidden;
+  }
+
+  .desktop-drawer.is-open { transform: translateX(0); visibility: visible; }
+
+  .drawer-header { display: flex; align-items: center; gap: 11px; padding: 4px 2px 25px; border-bottom: 1px solid #edf0f5; }
+  .drawer-brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: #315bd6; color: #fff; font-size: 22px; font-weight: 800; }
+  .drawer-brand-copy { display: grid; flex: 1; gap: 3px; }
+  .drawer-brand-copy strong { color: #1c2940; font-size: 12px; letter-spacing: .5px; }
+  .drawer-brand-copy small { color: #8792a5; font-size: 9px; letter-spacing: 1px; }
+  .drawer-close { display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 11px; background: #f3f5fa; color: #657189; font-size: 20px; cursor: pointer; }
+  .drawer-nav { display: grid; gap: 7px; padding-top: 22px; }
+  .drawer-nav a { display: flex; align-items: center; gap: 13px; min-height: 48px; padding: 0 13px; border-radius: 12px; color: #68758d; font-size: 13px; font-weight: 650; text-decoration: none; transition: color .15s ease, background .15s ease; }
+  .drawer-nav a ion-icon { font-size: 20px; }
+  .drawer-nav a:hover { background: #f4f6fb; color: #315bd6; }
+  .drawer-nav a.active { background: #edf2ff; color: #315bd6; font-weight: 800; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-menu-backdrop, .desktop-drawer, .drawer-nav a { transition-duration: .01ms; }
+}
+
+@media (min-width: 1024px) { .drawer-brand-mark { overflow: hidden; padding: 3px; background: #fff; } }
+.drawer-brand-mark img { display: block; width: 100%; height: 100%; border-radius: 9px; object-fit: contain; }

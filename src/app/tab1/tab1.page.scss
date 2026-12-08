@@ -27,11 +27,13 @@ ion-toolbar {
   align-items: center;
   justify-content: center;
   border-radius: 13px;
-  background: #2563eb;
-  color: white;
-  font-size: 23px;
-  font-weight: 800;
+  overflow: hidden;
+  padding: 3px;
+  background: #ffffff;
+  border: 1px solid #e7ebf2;
 }
+
+.brand-logo img { display: block; width: 100%; height: 100%; border-radius: 9px; object-fit: contain; }
 
 .brand h2 {
   margin: 0;
@@ -45,6 +47,16 @@ ion-toolbar {
 .brand span {
   color: #8792a7;
   font-size: 10px;
+}
+
+.header-actions { display: flex; align-items: center; gap: 2px; }
+
+.theme-toggle {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  min-width: 42px;
+  color: #315bd6;
+  font-size: 21px;
 }
 
 .notification-btn {
@@ -395,6 +407,46 @@ ion-toolbar {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (min-width: 900px) {
+  .dashboard-container { max-width: 1260px; padding: 32px 40px 48px; }
+  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .dashboard-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; }
+  .welcome-section, .overview-card, .dashboard-container > .section-block:nth-of-type(3) { grid-column: 1 / -1; }
+  .welcome-section { margin-bottom: 26px; }
+  .overview-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; padding: 26px 30px; }
+  .overview-heading { grid-column: 1; }
+  .performance-value { grid-column: 2; grid-row: 1 / span 2; font-size: 48px; margin: 0; }
+  .overview-card .progress-track, .overview-card > p { grid-column: 1; }
+  .section-block { margin-top: 30px; }
+  .section-block:not(:first-of-type) { align-self: start; }
+  .project-card { min-height: 235px; }
+}
+
+@media (max-width: 420px) {
+  .dashboard-container { padding: 16px 13px; }
+  .topbar { padding: 8px 13px; }
+  .brand-logo { width: 38px; height: 38px; }
+  .brand h2 { font-size: 13px; }
+  .welcome-section { align-items: flex-start; gap: 10px; }
+  .welcome-section h1 { font-size: clamp(17px, 5vw, 21px); }
+  .welcome-text { line-height: 1.5; }
+  .overview-card { padding: 16px; }
+  .overview-heading h3 { font-size: 13px; }
+  .performance-value { font-size: 31px; }
+  .stat-card { padding: 12px; }
+  .stat-card h3 { font-size: clamp(16px, 5vw, 20px); overflow-wrap: anywhere; }
+  .project-footer { flex-wrap: wrap; }
+}
+
+@media (max-width: 340px) {
+  .stats-grid { gap: 8px; }
+  .stat-card { padding: 10px; }
+  .section-heading h3 { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

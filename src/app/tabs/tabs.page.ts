@@ -7,7 +7,14 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class TabsPage {
+  menuOuvert = false;
 
-  constructor() {}
+  basculerMenu(): void {
+    this.menuOuvert = !this.menuOuvert;
+  }
+
+  fermerMenu(): void {
+    this.menuOuvert = false;
+  }
 
 }
