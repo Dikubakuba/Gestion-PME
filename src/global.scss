@@ -206,3 +206,19 @@ html.theme-dark app-root .theme-toggle { --color: #b9c9ff; color: #b9c9ff; }
 html.theme-dark app-root ion-alert,
 html.theme-dark app-root ion-toast,
 html.theme-dark app-root ion-popover { --background: var(--app-surface); --color: var(--app-text); }
+/* Nom du compte actif dans les en-têtes des sections. */
+.account-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: min(42vw, 220px);
+  overflow: hidden;
+  color: var(--ion-color-medium-shade);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.account-name ion-icon { flex: none; font-size: 19px; }
+

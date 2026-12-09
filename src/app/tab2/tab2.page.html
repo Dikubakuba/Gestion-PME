@@ -3,6 +3,7 @@
     <ion-title>Projets</ion-title>
 
     <ion-buttons slot="end">
+      <span class="account-name" *ngIf="auth.user as user"><ion-icon name="person-circle-outline"></ion-icon>{{ user.name }}</span>
       <ion-button>
         <ion-icon name="notifications-outline"></ion-icon>
       </ion-button>
@@ -144,7 +145,7 @@
           name="statut"
           [(ngModel)]="nouveauProjet.statut">
 
-          <ion-select-option value="En attente">
+        <ion-select-option value="En attente">
             En attente
           </ion-select-option>
 
@@ -179,7 +180,8 @@
         <ion-button
           expand="block"
           type="submit"
-          class="save-button">
+          class="save-button"
+          [disabled]="chargement">
 
           <ion-icon name="save-outline" slot="start"></ion-icon>
 
@@ -273,6 +275,14 @@
 
     </div>
 
+  </div>
+
+  <div class="empty-state" *ngIf="chargement && projets.length === 0">
+    <ion-spinner name="crescent"></ion-spinner><p>Chargement des projets…</p>
+  </div>
+  <div class="empty-state" *ngIf="erreurChargement">
+    <ion-icon name="cloud-offline-outline"></ion-icon><h3>Serveur indisponible</h3><p>{{ erreurChargement }}</p>
+    <ion-button fill="outline" (click)="recharger()">Réessayer</ion-button>
   </div>
 
   <!-- CARTES DES PROJETS -->
@@ -382,12 +392,34 @@
 
     </div>
 
+    <div class="project-actions">
+      <ion-button fill="clear" size="small" (click)="basculerTaches(projet)">
+        <ion-icon name="list-outline" slot="start"></ion-icon>
+        {{ tachesOuvertes(projet.id) ? 'Masquer les tâches' : 'Voir les tâches' }}
+      </ion-button>
+      <ion-button fill="clear" size="small" (click)="creerTache(projet)">
+        <ion-icon name="add-outline" slot="start"></ion-icon>Ajouter une tâche
+      </ion-button>
+    </div>
+    <div class="task-list" *ngIf="tachesOuvertes(projet.id)">
+      <div class="task-row" *ngFor="let tache of tachesParProjet[projet.id] ?? []">
+        <ion-button fill="clear" size="small" [color]="tache.status === 'done' ? 'success' : 'medium'" (click)="changerEtatTache(tache)" [attr.aria-label]="tache.status === 'done' ? 'Marquer à faire' : 'Terminer la tâche'">
+          <ion-icon [name]="tache.status === 'done' ? 'checkmark-circle' : 'ellipse-outline'"></ion-icon>
+        </ion-button>
+        <span [class.task-done]="tache.status === 'done'">{{ tache.title }}</span>
+        <ion-button fill="clear" size="small" color="danger" (click)="supprimerTache(tache)" aria-label="Supprimer la tâche">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+      <p *ngIf="!(tachesParProjet[projet.id]?.length)">Aucune tâche pour le moment.</p>
+    </div>
+
   </div>
 
   <!-- AUCUN RÉSULTAT -->
   <div
     class="empty-state"
-    *ngIf="projetsFiltres.length === 0">
+        *ngIf="!chargement && !erreurChargement && projetsFiltres.length === 0">
 
     <ion-icon name="folder-open-outline"></ion-icon>
 

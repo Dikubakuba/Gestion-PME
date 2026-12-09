@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from './auth.service';
 
@@ -9,6 +10,9 @@ export class LoginPage {
   erreur = '';
   motDePasseVisible = false;
   chargement = false;
+  modeInscription = false;
+  nom = '';
+  entreprise = '';
 
   constructor(private auth: AuthService, private router: Router, private route: ActivatedRoute) {}
 
@@ -19,14 +23,20 @@ export class LoginPage {
       return;
     }
     this.chargement = true;
-    if (!this.auth.signIn(this.email, this.password)) {
-      this.erreur = 'Identifiants incorrects. Utilisez le compte de démonstration affiché.';
-      this.chargement = false;
-      return;
-    }
-    const destination = this.route.snapshot.queryParamMap.get('retour') || '/tabs/tab1';
-    void this.router.navigateByUrl(destination);
+    const demande = this.modeInscription
+      ? this.auth.register({ name: this.nom, email: this.email, password: this.password, companyName: this.entreprise })
+      : this.auth.signIn(this.email, this.password);
+    demande.subscribe({
+      next: () => {
+        const destination = this.route.snapshot.queryParamMap.get('retour') || '/tabs/tab1';
+        void this.router.navigateByUrl(destination);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.erreur = error.error?.error || 'Le serveur est injoignable. Vérifiez son démarrage et l’adresse API.';
+        this.chargement = false;
+      }
+    });
   }
 
-  utiliserCompteDemo(): void { this.email = 'amina@outsourced.cd'; this.password = 'Demo2026!'; }
+  basculerMode(): void { this.modeInscription = !this.modeInscription; this.erreur = ''; }
 }

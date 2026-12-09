@@ -41,11 +41,11 @@
     <section class="welcome-section">
       <div>
         <p class="date-label">ESPACE DE DIRECTION</p>
-        <h1>Bonjour, {{ Users[0] }} 👋</h1>
+        <h1>Bonjour, {{ auth.user?.name?.split(" ")[0] || "" }} !</h1>
         <p class="welcome-text">Voici la situation de votre entreprise.</p>
       </div>
 
-      <div class="profile-avatar" aria-label="Profil d’Amina Mukendi">MK</div>
+      <div class="profile-avatar" aria-label="Profil utilisateur">{{ initiales }}</div>
     </section>
 
     <!-- INDICATEUR GLOBAL -->
@@ -58,10 +58,10 @@
         <ion-icon name="trending-up-outline"></ion-icon>
       </div>
 
-      <div class="performance-value">78%</div>
+      <div class="performance-value">{{ progressionMoyenne }}%</div>
 
       <div class="progress-track">
-        <div class="progress-fill"></div>
+        <div class="progress-fill" [style.width.%]="progressionMoyenne"></div>
       </div>
 
       <p>Indice de performance global</p>
@@ -80,7 +80,8 @@
             <ion-icon name="wallet-outline"></ion-icon>
           </div>
           <p>Budget total</p>
-          <h3>12 500 $</h3>
+          <h3>{{ budgetTotalUSD | number:'1.0-0' }} USD</h3>
+          <span class="stat-info" *ngIf="budgetTotalCDF > 0">{{ budgetTotalCDF | number:'1.0-0' }} CDF</span>
           <span class="stat-info">Budget prévisionnel</span>
         </div>
 
@@ -104,11 +105,11 @@
 
         <div class="stat-card">
           <div class="stat-icon purple">
-            <ion-icon name="people-outline"></ion-icon>
+            <ion-icon name="folder-outline"></ion-icon>
           </div>
-          <p>Collaborateurs</p>
-          <h3>24</h3>
-          <span class="stat-info">Membres actifs</span>
+          <p>Projets enregistrés</p>
+          <h3>{{ projets.length }}</h3>
+          <span class="stat-info">Dans votre espace</span>
         </div>
       </div>
     </section>
@@ -127,87 +128,14 @@
         </ion-button>
       </div>
 
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-icon">
-            <ion-icon name="business-outline"></ion-icon>
-          </div>
-          <span class="status ongoing">En cours</span>
-        </div>
-
-        <h4>Développement plateforme web</h4>
-        <p>Responsable : Service informatique</p>
-
-        <div class="project-progress">
-          <span>Progression</span>
-          <strong>75%</strong>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill project-fill"></div>
-        </div>
-
-        <div class="project-footer">
-          <span>Budget : 2 500 $</span>
-          <span>Échéance : 30 Déc.</span>
-        </div>
+      <div class="project-card" *ngFor="let projet of projetsRecents">
+        <div class="project-top"><div class="project-icon"><ion-icon name="business-outline"></ion-icon></div><span class="status" [ngClass]="classeStatut(projet.status)">{{ nomStatut(projet.status) }}</span></div>
+        <h4>{{ projet.title }}</h4><p>{{ projet.team || '\u00c9quipe non renseign\u00e9e' }}</p>
+        <div class="project-progress"><span>Progression</span><strong>{{ projet.progress }}%</strong></div>
+        <div class="progress-track"><div class="progress-fill project-fill" [style.width.%]="projet.progress"></div></div>
+        <div class="project-footer"><span>Budget : {{ projet.budget | number:'1.0-0' }} {{ projet.currency }}</span><span>{{ projet.dueDate ? (projet.dueDate | date:'dd/MM/yyyy') : 'Sans \u00e9ch\u00e9ance' }}</span></div>
       </div>
-
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-icon orange-bg">
-            <ion-icon name="megaphone-outline"></ion-icon>
-          </div>
-          <span class="status waiting">En attente</span>
-        </div>
-
-        <h4>Campagne marketing</h4>
-        <p>Responsable : Service commercial</p>
-
-        <div class="project-progress">
-          <span>Progression</span>
-          <strong>20%</strong>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill marketing-fill"></div>
-        </div>
-
-        <div class="project-footer">
-          <span>Budget : 1 200 $</span>
-          <span>Échéance : 15 Jan.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACTIVITÉS -->
-    <section class="section-block activity-section">
-      <div class="section-heading">
-        <h3>Activités récentes</h3>
-        <ion-icon name="time-outline"></ion-icon>
-      </div>
-
-      <div class="activity-item">
-        <div class="activity-icon green">
-          <ion-icon name="checkmark-circle-outline"></ion-icon>
-        </div>
-        <div>
-          <h4>Projet validé</h4>
-          <p>Un nouveau projet a été approuvé.</p>
-          <span>Il y a 20 minutes</span>
-        </div>
-      </div>
-
-      <div class="activity-item">
-        <div class="activity-icon blue">
-          <ion-icon name="wallet-outline"></ion-icon>
-        </div>
-        <div>
-          <h4>Budget modifié</h4>
-          <p>Le budget du service informatique a changé.</p>
-          <span>Il y a 2 heures</span>
-        </div>
-      </div>
+      <div class="project-card" *ngIf="projets.length === 0"><h4>Aucun projet enregistr\u00e9</h4><p>Cr\u00e9ez un projet pour commencer le suivi de votre activit\u00e9.</p></div>
     </section>
 
     <div class="bottom-space"></div>

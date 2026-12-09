@@ -7,7 +7,7 @@ interface MenuItem { titre: string; description: string; icone: string; couleur:
 @Component({ selector: 'app-tab5', templateUrl: './tab5.page.html', styleUrls: ['./tab5.page.scss'], standalone: false })
 export class Tab5Page {
   notificationsEnabled = true;
-  constructor(private auth: AuthService, private router: Router, private alerts: AlertController, private toasts: ToastController, readonly themeService: ThemeService) {}
+  constructor(readonly auth: AuthService, private router: Router, private alerts: AlertController, private toasts: ToastController, readonly themeService: ThemeService) {}
   get user() { return this.auth.user; }
 
   basculerTheme(): void {

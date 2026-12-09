@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ToastController } from '@ionic/angular/lazy';
+import { AuthService } from '../auth/auth.service';
 
 interface Membre {
   nom: string;
@@ -18,12 +19,12 @@ interface Membre {
   standalone: false,
 })
 export class Tab4Page {
+  constructor(readonly auth: AuthService, private toasts: ToastController) {}
   recherche = '';
   invitationOuverte = false;
   private readonly key = 'outsourced.equipe.v1';
   nouveau = { nom: '', email: '', role: '', equipe: '' };
   membres: Membre[] = this.charger();
-  constructor(private toasts: ToastController) {}
   equipes = [
     {
       nom: 'Direction générale',
@@ -112,7 +113,7 @@ export class Tab4Page {
       {
         nom: 'Manasse Kavuanda',
         email: 'manassekd@outsourced.cd',
-        initiales: 'MK',
+        initiales: 'assets/icon/ceo.jpeg',
         role: 'CEO Outsourced',
         equipe: 'Direction',
         couleur: '#e8eaff',
@@ -121,7 +122,7 @@ export class Tab4Page {
       {
         nom: 'David Ilunga',
         email: 'david@outsourced.cd',
-        initiales: 'DI',
+        initiales: 'assets/icon/favicon.png',
         role: 'Chef de projet',
         equipe: 'Informatique',
         couleur: '#dff4eb',
@@ -130,7 +131,7 @@ export class Tab4Page {
       {
         nom: 'Sarah Kabeya',
         email: 'sarah@outsourced.cd',
-        initiales: 'SK',
+        initiales: 'assets/icon/smile.png',
         role: 'Responsable marketing',
         equipe: 'Commercial',
         couleur: '#fff0df',
@@ -139,7 +140,7 @@ export class Tab4Page {
       {
         nom: 'Patrick Mbuyi',
         email: 'patrick@outsourced.cd',
-        initiales: 'PM',
+        initiales: 'assets/icon/hole.jpeg',
         role: 'Développeur senior',
         equipe: 'Informatique',
         couleur: '#e5f0ff',
@@ -148,7 +149,7 @@ export class Tab4Page {
       {
         nom: 'Grâce Tshibanda',
         email: 'grace@outsourced.cd',
-        initiales: 'GT',
+        initiales: 'assets/icon/smile.png',
         role: 'Comptable',
         equipe: 'Finance',
         couleur: '#f3e9ff',

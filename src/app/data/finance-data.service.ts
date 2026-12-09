@@ -1,35 +1,65 @@
 import { Injectable } from '@angular/core';
+import { Observable, map, tap } from 'rxjs';
+import { ApiService, FinanceOperation } from './api.service';
 
 export type OperationType = 'Recette' | 'Dépense';
-export interface OperationFinanciere { id: number; libelle: string; categorie: string; date: string; montant: number; type: OperationType; }
+export interface OperationFinanciere {
+  id: string;
+  libelle: string;
+  categorie: string;
+  date: string;
+  montant: number;
+  type: OperationType;
+}
 
 @Injectable({ providedIn: 'root' })
 export class FinanceDataService {
-  private readonly key = 'outsourced.operations.v1';
-  private readonly initial: OperationFinanciere[] = [
-    { id: 1, libelle: 'Facture plateforme web', categorie: 'Prestation client', date: 'Aujourd’hui', montant: 2400, type: 'Recette' },
-    { id: 2, libelle: 'Abonnement logiciel', categorie: 'Outils & services', date: 'Aujourd’hui', montant: 89, type: 'Dépense' },
-    { id: 3, libelle: 'Conseil stratégique', categorie: 'Prestation client', date: 'Hier', montant: 1250, type: 'Recette' },
-    { id: 4, libelle: 'Fournitures de bureau', categorie: 'Frais généraux', date: '12 déc. 2026', montant: 156, type: 'Dépense' },
-  ];
+  private donnees: OperationFinanciere[] = [];
+  loading = true;
+  loadError = '';
 
-  get operations(): OperationFinanciere[] {
-    try {
-      const raw = localStorage.getItem(this.key);
-      const saved: unknown = raw ? JSON.parse(raw) : null;
-      return Array.isArray(saved) ? saved as OperationFinanciere[] : [...this.initial];
-    } catch { return [...this.initial]; }
+  constructor(private api: ApiService) { this.charger(); }
+
+  get operations(): OperationFinanciere[] { return this.donnees; }
+  get totalRecettes(): number { return this.donnees.filter(o => o.type === 'Recette').reduce((sum, o) => sum + o.montant, 0); }
+  get totalDepenses(): number { return this.donnees.filter(o => o.type === 'Dépense').reduce((sum, o) => sum + o.montant, 0); }
+
+  charger(): void {
+    this.loading = true;
+    this.api.listFinanceOperations().subscribe({
+      next: items => { this.donnees = items.map(item => this.fromApi(item)); this.loading = false; this.loadError = ''; },
+      error: () => { this.loading = false; this.loadError = 'Impossible de charger les opérations financières depuis le serveur.'; }
+    });
   }
 
-  get totalRecettes(): number { return this.operations.filter(o => o.type === 'Recette').reduce((sum, o) => sum + o.montant, 0); }
-  get totalDepenses(): number { return this.operations.filter(o => o.type === 'Dépense').reduce((sum, o) => sum + o.montant, 0); }
-
-  ajouter(operation: Omit<OperationFinanciere, 'id'>): void {
-    const operations = this.operations;
-    operations.unshift({ ...operation, id: Date.now() });
-    this.enregistrer(operations);
+  ajouter(operation: Omit<OperationFinanciere, 'id'>): Observable<OperationFinanciere> {
+    const input = {
+      label: operation.libelle.trim(),
+      category: operation.categorie.trim(),
+      amount: Number(operation.montant),
+      type: operation.type === 'Recette' ? 'income' as const : 'expense' as const,
+      date: new Date().toISOString(),
+    };
+    return this.api.createFinanceOperation(input).pipe(
+      map(item => this.fromApi(item)),
+      tap(item => { this.donnees = [item, ...this.donnees]; }),
+    );
   }
 
-  supprimer(id: number): void { this.enregistrer(this.operations.filter(item => item.id !== id)); }
-  private enregistrer(operations: OperationFinanciere[]): void { try { localStorage.setItem(this.key, JSON.stringify(operations)); } catch { /* stockage local indisponible */ } }
+  supprimer(id: string): Observable<void> {
+    return this.api.deleteFinanceOperation(id).pipe(
+      tap(() => { this.donnees = this.donnees.filter(item => item.id !== id); }),
+    );
+  }
+
+  private fromApi(item: FinanceOperation): OperationFinanciere {
+    return {
+      id: item._id,
+      libelle: item.label,
+      categorie: item.category,
+      date: item.date,
+      montant: item.amount,
+      type: item.type === 'income' ? 'Recette' : 'Dépense',
+    };
+  }
 }

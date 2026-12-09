@@ -2,7 +2,7 @@
   ><ion-toolbar
     ><ion-title>Équipe</ion-title
     ><ion-buttons slot="end"
-      ><ion-button aria-label="Ajouter un collaborateur"
+      ><span class="account-name" *ngIf="auth.user as user"><ion-icon name="person-circle-outline"></ion-icon>{{ user.name }}</span><ion-button aria-label="Ajouter un collaborateur"
         ><ion-icon
           name="person-add-outline"
         ></ion-icon></ion-button></ion-buttons></ion-toolbar
@@ -81,7 +81,8 @@
     <section class="member-list">
       <article class="member-card" *ngFor="let member of membresFiltres">
         <div class="avatar" [style.background]="member.couleur">
-          {{ member.initiales }}
+          <!-- {{ member.initiales }} -->
+          <img style="border-radius: 50%" [src]="member.initiales" alt="" />
         </div>
         <div class="member-info">
           <strong>{{ member.nom }}</strong><span>{{ member.role }}</span
