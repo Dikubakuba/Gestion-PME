@@ -112,6 +112,7 @@
           <span class="stat-info">Dans votre espace</span>
         </div>
       </div>
+      <p *ngIf="finances.loadError" role="alert">{{ finances.loadError }} <ion-button fill="clear" size="small" (click)="finances.charger()">Réessayer</ion-button></p>
     </section>
 
     <!-- PROJETS -->
@@ -128,6 +129,9 @@
         </ion-button>
       </div>
 
+      <div class="project-card" *ngIf="chargement">Chargement des données depuis le serveur…</div>
+      <div class="project-card" *ngIf="erreurChargement" role="alert"><p>{{ erreurChargement }}</p><ion-button fill="outline" size="small" (click)="recharger()">Réessayer</ion-button></div>
+
       <div class="project-card" *ngFor="let projet of projetsRecents">
         <div class="project-top"><div class="project-icon"><ion-icon name="business-outline"></ion-icon></div><span class="status" [ngClass]="classeStatut(projet.status)">{{ nomStatut(projet.status) }}</span></div>
         <h4>{{ projet.title }}</h4><p>{{ projet.team || '\u00c9quipe non renseign\u00e9e' }}</p>
@@ -135,7 +139,7 @@
         <div class="progress-track"><div class="progress-fill project-fill" [style.width.%]="projet.progress"></div></div>
         <div class="project-footer"><span>Budget : {{ projet.budget | number:'1.0-0' }} {{ projet.currency }}</span><span>{{ projet.dueDate ? (projet.dueDate | date:'dd/MM/yyyy') : 'Sans \u00e9ch\u00e9ance' }}</span></div>
       </div>
-      <div class="project-card" *ngIf="projets.length === 0"><h4>Aucun projet enregistr\u00e9</h4><p>Cr\u00e9ez un projet pour commencer le suivi de votre activit\u00e9.</p></div>
+      <div class="project-card" *ngIf="projets.length === 0 && !chargement && !erreurChargement"><h4>Aucun projet enregistr\u00e9</h4><p>Cr\u00e9ez un projet pour commencer le suivi de votre activit\u00e9.</p></div>
     </section>
 
     <div class="bottom-space"></div>

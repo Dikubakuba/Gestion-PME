@@ -18,7 +18,7 @@ export class FinanceDataService {
   loading = true;
   loadError = '';
 
-  constructor(private api: ApiService) { this.charger(); }
+  constructor(private api: ApiService) {}
 
   get operations(): OperationFinanciere[] { return this.donnees; }
   get totalRecettes(): number { return this.donnees.filter(o => o.type === 'Recette').reduce((sum, o) => sum + o.montant, 0); }
@@ -38,7 +38,7 @@ export class FinanceDataService {
       category: operation.categorie.trim(),
       amount: Number(operation.montant),
       type: operation.type === 'Recette' ? 'income' as const : 'expense' as const,
-      date: new Date().toISOString(),
+      date: operation.date ? new Date(operation.date).toISOString() : new Date().toISOString(),
     };
     return this.api.createFinanceOperation(input).pipe(
       map(item => this.fromApi(item)),
@@ -54,7 +54,7 @@ export class FinanceDataService {
 
   private fromApi(item: FinanceOperation): OperationFinanciere {
     return {
-      id: item._id,
+      id: item.id,
       libelle: item.label,
       categorie: item.category,
       date: item.date,

@@ -17,7 +17,7 @@ interface AuthResponse { token: string; user: SessionUser; }
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly storageKey = 'outsourced.session.v1';
-  private readonly apiUrl = `${environment.apiUrl}/auth`;
+  private readonly apiUrl = `${environment.apiUrl.replace(/\/+$/, '')}/auth`;
 
   constructor(private http: HttpClient) {}
 
@@ -35,12 +35,19 @@ export class AuthService {
   get isAuthenticated(): boolean { return !!this.token && !!this.user; }
 
   signIn(email: string, password: string): Observable<SessionUser> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, { email, password })
-      .pipe(tap(response => this.saveSession(response)), map(response => response.user));
+    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, {
+      email: email.trim().toLowerCase(), password,
+    }).pipe(tap(response => this.saveSession(response)), map(response => response.user));
   }
 
   register(payload: { name: string; email: string; password: string; companyName: string }): Observable<SessionUser> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, payload)
+    const normalized = {
+      ...payload,
+      name: payload.name.trim(),
+      email: payload.email.trim().toLowerCase(),
+      companyName: payload.companyName.trim(),
+    };
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, normalized)
       .pipe(tap(response => this.saveSession(response)), map(response => response.user));
   }
 

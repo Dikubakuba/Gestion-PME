@@ -12,6 +12,8 @@ export class Tab3Page {
 
   constructor(readonly auth: AuthService, readonly donnees: FinanceDataService, private alert: AlertController, private toast: ToastController) {}
 
+  ionViewWillEnter(): void { this.donnees.charger(); }
+
   get operations(): OperationFinanciere[] { return this.donnees.operations; }
   get recettes(): number { return this.donnees.totalRecettes; }
   get depenses(): number { return this.donnees.totalDepenses; }

@@ -6,7 +6,7 @@ import { environment } from '../../environments/environment';
 export type ProjectStatus = 'planned' | 'active' | 'on_hold' | 'completed' | 'cancelled';
 export type ProjectPriority = 'low' | 'medium' | 'high' | 'urgent';
 export interface Project {
-  _id: string;
+  id: string;
   title: string;
   description: string;
   status: ProjectStatus;
@@ -21,7 +21,7 @@ export interface Project {
   updatedAt: string;
 }
 export interface Task {
-  _id: string;
+  id: string;
   projectId: string;
   title: string;
   description: string;
@@ -30,7 +30,7 @@ export interface Task {
   assignedTo?: string | null;
 }
 export interface FinanceOperation {
-  _id: string;
+  id: string;
   label: string;
   category: string;
   type: 'income' | 'expense';

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FinanceDataService } from '../data/finance-data.service';
 import { ApiService } from '../data/api.service';
 import { Project } from '../data/api.service';
@@ -14,19 +15,34 @@ import { ThemeService } from '../theme/theme.service';
 export class Tab1Page {
   projetsActifs = 0;
   projets: Project[] = [];
+  chargement = false;
+  erreurChargement = '';
 
   constructor(
-    private finances: FinanceDataService,
+    readonly finances: FinanceDataService,
     private api: ApiService,
     readonly auth: AuthService,
     readonly themeService: ThemeService,
   ) {
+  }
+
+  ionViewWillEnter(): void { this.chargerDonnees(); this.finances.charger(); }
+
+  recharger(): void { this.chargerDonnees(); this.finances.charger(); }
+
+  private chargerDonnees(): void {
+    this.chargement = true;
     this.api.listProjects().subscribe({
       next: projets => {
         this.projets = projets;
         this.projetsActifs = projets.filter(projet => projet.status === 'active').length;
+        this.erreurChargement = '';
+        this.chargement = false;
       },
-      error: () => { this.projets = []; this.projetsActifs = 0; },
+      error: (error: HttpErrorResponse) => {
+        this.erreurChargement = error.error?.error || (error.status === 0 ? 'Impossible de joindre le serveur. Vérifiez votre connexion.' : `Erreur serveur (${error.status}).`);
+        this.chargement = false;
+      },
     });
   }
 

@@ -91,15 +91,15 @@ export class Tab2Page implements OnInit {
 
   changerEtatTache(tache: Task): void {
     const status = tache.status === 'done' ? 'todo' : 'done';
-    this.api.updateTask(tache._id, { status }).subscribe({
-      next: saved => { this.tachesParProjet = { ...this.tachesParProjet, [saved.projectId]: (this.tachesParProjet[saved.projectId] ?? []).map(item => item._id === saved._id ? saved : item) }; },
+    this.api.updateTask(tache.id, { status }).subscribe({
+      next: saved => { this.tachesParProjet = { ...this.tachesParProjet, [saved.projectId]: (this.tachesParProjet[saved.projectId] ?? []).map(item => item.id === saved.id ? saved : item) }; },
       error: error => { void this.afficherErreur(error); }
     });
   }
 
   supprimerTache(tache: Task): void {
-    this.api.deleteTask(tache._id).subscribe({
-      next: () => { this.tachesParProjet = { ...this.tachesParProjet, [tache.projectId]: (this.tachesParProjet[tache.projectId] ?? []).filter(item => item._id !== tache._id) }; },
+    this.api.deleteTask(tache.id).subscribe({
+      next: () => { this.tachesParProjet = { ...this.tachesParProjet, [tache.projectId]: (this.tachesParProjet[tache.projectId] ?? []).filter(item => item.id !== tache.id) }; },
       error: error => { void this.afficherErreur(error); }
     });
   }
@@ -178,7 +178,7 @@ export class Tab2Page implements OnInit {
 
   private fromApi(project: Project): Projet {
     const labels: Record<ProjectStatus, StatutAffiche> = { planned: 'En attente', active: 'En cours', on_hold: 'Suspendu', completed: 'Terminé', cancelled: 'Annulé' };
-    return { id: project._id, nom: project.title, description: project.description ?? '', equipe: project.team ?? '', progression: project.progress ?? 0, budget: project.budget ?? 0, devise: project.currency ?? 'USD', echeance: project.dueDate ? project.dueDate.slice(0, 10) : '', statut: labels[project.status], priorite: project.priority, icone: 'folder-outline' };
+    return { id: project.id, nom: project.title, description: project.description ?? '', equipe: project.team ?? '', progression: project.progress ?? 0, budget: project.budget ?? 0, devise: project.currency ?? 'USD', echeance: project.dueDate ? project.dueDate.slice(0, 10) : '', statut: labels[project.status], priorite: project.priority, icone: 'folder-outline' };
   }
 
   private toInput(project: Projet): ProjectInput {
