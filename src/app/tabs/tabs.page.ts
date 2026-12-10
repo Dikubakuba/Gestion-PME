@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-tabs',
@@ -7,6 +8,7 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class TabsPage {
+  constructor(public auth: AuthService) {}
   menuOuvert = false;
 
   basculerMenu(): void {

@@ -12,6 +12,8 @@ export interface WorkspaceMember { id: string; name: string; role: string; compa
 export interface ActivityPost { id: string; text: string; authorId: string; createdAt: string; author: WorkspaceMember | null; }
 export interface Conversation { id: string; type: 'direct' | 'group'; name?: string; title: string; participants: string[]; members: WorkspaceMember[]; lastMessage: string; lastMessageAt: string; updatedAt: string; }
 export interface ChatMessage { id: string; conversationId: string; senderId: string; text: string; createdAt: string; sender: Pick<WorkspaceMember, 'id' | 'name' | 'avatarUrl'> | null; }
+export interface AdminUser { id: string; name: string; email: string; role: 'admin' | 'member'; avatarUrl: string | null; lastSeen: string | null; }
+export type AdminCollection = 'projects' | 'tasks' | 'financeOperations' | 'activityPosts';
 export type FinanceOperationInput = Pick<FinanceOperation, 'label' | 'category' | 'type' | 'amount'> & Partial<Pick<FinanceOperation, 'date'>>;
 export type ProjectInput = Pick<Project, 'title' | 'description' | 'status' | 'priority' | 'team' | 'budget' | 'currency' | 'progress'> & Partial<Pick<Project, 'startDate' | 'dueDate'>>;
 export type TaskInput = Pick<Task, 'title' | 'description' | 'status'> & Partial<Pick<Task, 'dueDate'>>;
@@ -45,4 +47,12 @@ export class ApiService {
     return this.http.get<ChatMessage[]>(`${this.baseUrl}/conversations/${encodeURIComponent(id)}/messages`, { params });
   }
   sendMessage(id: string, text: string): Observable<ChatMessage> { return this.http.post<ChatMessage>(`${this.baseUrl}/conversations/${encodeURIComponent(id)}/messages`, { text }); }
+  adminOverview(): Observable<Record<string, number>> { return this.http.get<Record<string, number>>(`${this.baseUrl}/admin/overview`); }
+  adminUsers(): Observable<AdminUser[]> { return this.http.get<AdminUser[]>(`${this.baseUrl}/admin/users`); }
+  createAdminUser(input: { name: string; email: string; password: string }): Observable<AdminUser> { return this.http.post<AdminUser>(`${this.baseUrl}/admin/users`, input); }
+  deleteAdminUser(id: string): Observable<void> { return this.http.delete<void>(`${this.baseUrl}/admin/users/${encodeURIComponent(id)}`); }
+  setUserRole(id: string, role: AdminUser['role']): Observable<AdminUser> { return this.http.patch<AdminUser>(`${this.baseUrl}/admin/users/${encodeURIComponent(id)}/role`, { role }); }
+  adminData(collection: AdminCollection): Observable<Record<string, unknown>[]> { return this.http.get<Record<string, unknown>[]>(`${this.baseUrl}/admin/data/${collection}`); }
+  updateAdminRecord(collection: AdminCollection, id: string, changes: Record<string, unknown>): Observable<Record<string, unknown>> { return this.http.patch<Record<string, unknown>>(`${this.baseUrl}/admin/data/${collection}/${encodeURIComponent(id)}`, changes); }
+  deleteAdminRecord(collection: AdminCollection, id: string): Observable<void> { return this.http.delete<void>(`${this.baseUrl}/admin/data/${collection}/${encodeURIComponent(id)}`); }
 }
