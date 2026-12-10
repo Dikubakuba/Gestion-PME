@@ -1,54 +1,26 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 export type ProjectStatus = 'planned' | 'active' | 'on_hold' | 'completed' | 'cancelled';
 export type ProjectPriority = 'low' | 'medium' | 'high' | 'urgent';
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  status: ProjectStatus;
-  priority: ProjectPriority;
-  team: string;
-  budget: number;
-  currency: 'USD' | 'CDF';
-  progress: number;
-  startDate?: string;
-  dueDate?: string;
-  createdAt: string;
-  updatedAt: string;
-}
-export interface Task {
-  id: string;
-  projectId: string;
-  title: string;
-  description: string;
-  status: 'todo' | 'in_progress' | 'done';
-  dueDate?: string;
-  assignedTo?: string | null;
-}
-export interface FinanceOperation {
-  id: string;
-  label: string;
-  category: string;
-  type: 'income' | 'expense';
-  amount: number;
-  date: string;
-}
+export interface Project { id: string; title: string; description: string; status: ProjectStatus; priority: ProjectPriority; team: string; budget: number; currency: 'USD' | 'CDF'; progress: number; startDate?: string; dueDate?: string; createdAt: string; updatedAt: string; }
+export interface Task { id: string; projectId: string; title: string; description: string; status: 'todo' | 'in_progress' | 'done'; dueDate?: string; assignedTo?: string | null; }
+export interface FinanceOperation { id: string; label: string; category: string; type: 'income' | 'expense'; amount: number; date: string; }
+export interface WorkspaceMember { id: string; name: string; role: string; companyName: string; avatarUrl: string | null; isOnline: boolean; }
+export interface ActivityPost { id: string; text: string; authorId: string; createdAt: string; author: WorkspaceMember | null; }
+export interface Conversation { id: string; type: 'direct' | 'group'; name?: string; title: string; participants: string[]; members: WorkspaceMember[]; lastMessage: string; lastMessageAt: string; updatedAt: string; }
+export interface ChatMessage { id: string; conversationId: string; senderId: string; text: string; createdAt: string; sender: Pick<WorkspaceMember, 'id' | 'name' | 'avatarUrl'> | null; }
 export type FinanceOperationInput = Pick<FinanceOperation, 'label' | 'category' | 'type' | 'amount'> & Partial<Pick<FinanceOperation, 'date'>>;
 export type ProjectInput = Pick<Project, 'title' | 'description' | 'status' | 'priority' | 'team' | 'budget' | 'currency' | 'progress'> & Partial<Pick<Project, 'startDate' | 'dueDate'>>;
 export type TaskInput = Pick<Task, 'title' | 'description' | 'status'> & Partial<Pick<Task, 'dueDate'>>;
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private readonly baseUrl = environment.apiUrl;
+  private readonly baseUrl = environment.apiUrl.replace(/\/+$/, '');
   constructor(private http: HttpClient) {}
-
-  health(): Observable<{ status: string; database: string }> {
-    return this.http.get<{ status: string; database: string }>(`${this.baseUrl}/health`);
-  }
+  health(): Observable<{ status: string; database: string }> { return this.http.get<{ status: string; database: string }>(`${this.baseUrl}/health`); }
   listProjects(): Observable<Project[]> { return this.http.get<Project[]>(`${this.baseUrl}/projects`); }
   createProject(input: ProjectInput): Observable<Project> { return this.http.post<Project>(`${this.baseUrl}/projects`, input); }
   updateProject(id: string, input: Partial<ProjectInput>): Observable<Project> { return this.http.patch<Project>(`${this.baseUrl}/projects/${encodeURIComponent(id)}`, input); }
@@ -60,4 +32,17 @@ export class ApiService {
   listFinanceOperations(): Observable<FinanceOperation[]> { return this.http.get<FinanceOperation[]>(`${this.baseUrl}/finance`); }
   createFinanceOperation(input: FinanceOperationInput): Observable<FinanceOperation> { return this.http.post<FinanceOperation>(`${this.baseUrl}/finance`, input); }
   deleteFinanceOperation(id: string): Observable<void> { return this.http.delete<void>(`${this.baseUrl}/finance/${encodeURIComponent(id)}`); }
+  listUsers(): Observable<WorkspaceMember[]> { return this.http.get<WorkspaceMember[]>(`${this.baseUrl}/users`); }
+  listActivity(): Observable<ActivityPost[]> { return this.http.get<ActivityPost[]>(`${this.baseUrl}/activity`); }
+  publishActivity(text: string): Observable<ActivityPost> { return this.http.post<ActivityPost>(`${this.baseUrl}/activity`, { text }); }
+  deleteActivity(id: string): Observable<void> { return this.http.delete<void>(`${this.baseUrl}/activity/${encodeURIComponent(id)}`); }
+  listConversations(): Observable<Conversation[]> { return this.http.get<Conversation[]>(`${this.baseUrl}/conversations`); }
+  startDirectConversation(userId: string): Observable<Conversation> { return this.http.post<Conversation>(`${this.baseUrl}/conversations/direct`, { userId }); }
+  createGroupConversation(name: string, userIds: string[]): Observable<Conversation> { return this.http.post<Conversation>(`${this.baseUrl}/conversations/group`, { name, userIds }); }
+  listMessages(id: string, after?: string): Observable<ChatMessage[]> {
+    let params = new HttpParams();
+    if (after) params = params.set('after', after);
+    return this.http.get<ChatMessage[]>(`${this.baseUrl}/conversations/${encodeURIComponent(id)}/messages`, { params });
+  }
+  sendMessage(id: string, text: string): Observable<ChatMessage> { return this.http.post<ChatMessage>(`${this.baseUrl}/conversations/${encodeURIComponent(id)}/messages`, { text }); }
 }

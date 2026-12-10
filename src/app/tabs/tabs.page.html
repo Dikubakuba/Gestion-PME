@@ -1,84 +1,23 @@
 <ion-tabs (keydown.escape)="fermerMenu()">
-
-  <button
-    type="button"
-    class="desktop-menu-toggle"
-    aria-label="Ouvrir le menu de navigation"
-    aria-controls="desktop-navigation"
-    [attr.aria-expanded]="menuOuvert"
-    (click)="basculerMenu()">
-    <ion-icon name="menu-outline"></ion-icon>
-  </button>
-
-  <button
-    type="button"
-    class="desktop-menu-backdrop"
-    [class.is-open]="menuOuvert"
-    aria-label="Fermer le menu de navigation"
-    tabindex="-1"
-    (click)="fermerMenu()">
-  </button>
-
-  <aside
-    id="desktop-navigation"
-    class="desktop-drawer"
-    [class.is-open]="menuOuvert"
-    [attr.aria-hidden]="!menuOuvert"
-    (keydown.escape)="fermerMenu()">
-    <div class="drawer-header">
-      <span class="drawer-brand-mark"><img src="assets/icon/logo.jpeg" alt=""></span>
-      <span class="drawer-brand-copy"><strong>OUTSOURCED</strong><small>GESTION PME</small></span>
-      <button type="button" class="drawer-close" aria-label="Fermer le menu" (click)="fermerMenu()">
-        <ion-icon name="close-outline"></ion-icon>
-      </button>
-    </div>
-
+  <button type="button" class="desktop-menu-toggle" aria-label="Ouvrir le menu" aria-controls="desktop-navigation" [attr.aria-expanded]="menuOuvert" (click)="basculerMenu()"><ion-icon name="menu-outline"></ion-icon></button>
+  <button type="button" class="desktop-menu-backdrop" [class.is-open]="menuOuvert" aria-label="Fermer le menu" tabindex="-1" (click)="fermerMenu()"></button>
+  <aside id="desktop-navigation" class="desktop-drawer" [class.is-open]="menuOuvert" [attr.aria-hidden]="!menuOuvert" (keydown.escape)="fermerMenu()">
+    <div class="drawer-header"><span class="drawer-brand-mark"><img src="assets/icon/logo.jpeg" alt=""></span><span class="drawer-brand-copy"><strong>OUTSOURCED</strong><small>GESTION PME</small></span><button type="button" class="drawer-close" aria-label="Fermer le menu" (click)="fermerMenu()"><ion-icon name="close-outline"></ion-icon></button></div>
     <nav class="drawer-nav" aria-label="Navigation principale">
-      <a routerLink="/tabs/tab1" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="fermerMenu()">
-        <ion-icon name="home-outline"></ion-icon><span>Accueil</span>
-      </a>
-      <a routerLink="/tabs/tab2" routerLinkActive="active" (click)="fermerMenu()">
-        <ion-icon name="briefcase-outline"></ion-icon><span>Projets</span>
-      </a>
-      <a routerLink="/tabs/tab3" routerLinkActive="active" (click)="fermerMenu()">
-        <ion-icon name="wallet-outline"></ion-icon><span>Finances</span>
-      </a>
-      <a routerLink="/tabs/tab4" routerLinkActive="active" (click)="fermerMenu()">
-        <ion-icon name="people-outline"></ion-icon><span>Équipe</span>
-      </a>
-      <a routerLink="/tabs/tab5" routerLinkActive="active" (click)="fermerMenu()">
-        <ion-icon name="grid-outline"></ion-icon><span>Plus</span>
-      </a>
+      <a routerLink="/tabs/tab1" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="fermerMenu()"><ion-icon name="home-outline"></ion-icon><span>Accueil</span></a>
+      <a routerLink="/tabs/tab2" routerLinkActive="active" (click)="fermerMenu()"><ion-icon name="briefcase-outline"></ion-icon><span>Projets</span></a>
+      <a routerLink="/tabs/tab3" routerLinkActive="active" (click)="fermerMenu()"><ion-icon name="wallet-outline"></ion-icon><span>Finances</span></a>
+      <a routerLink="/tabs/tab4" routerLinkActive="active" (click)="fermerMenu()"><ion-icon name="people-outline"></ion-icon><span>Équipe</span></a>
+      <a routerLink="/tabs/tab6" routerLinkActive="active" (click)="fermerMenu()"><ion-icon name="chatbubbles-outline"></ion-icon><span>Communauté</span></a>
+      <a routerLink="/tabs/tab5" routerLinkActive="active" (click)="fermerMenu()"><ion-icon name="grid-outline"></ion-icon><span>Espace de travail</span></a>
     </nav>
   </aside>
-
   <ion-tab-bar slot="bottom" class="custom-tab-bar">
-
-    <ion-tab-button tab="tab1" href="/tabs/tab1">
-      <ion-icon name="home-outline"></ion-icon>
-      <ion-label>Accueil</ion-label>
-    </ion-tab-button>
-
-    <ion-tab-button tab="tab2" href="/tabs/tab2">
-      <ion-icon name="briefcase-outline"></ion-icon>
-      <ion-label>Projets</ion-label>
-    </ion-tab-button>
-
-    <ion-tab-button tab="tab3" href="/tabs/tab3">
-      <ion-icon name="wallet-outline"></ion-icon>
-      <ion-label>Finances</ion-label>
-    </ion-tab-button>
-
-    <ion-tab-button tab="tab4" href="/tabs/tab4">
-      <ion-icon name="people-outline"></ion-icon>
-      <ion-label>Équipe</ion-label>
-    </ion-tab-button>
-
-    <ion-tab-button tab="tab5" href="/tabs/tab5">
-      <ion-icon name="grid-outline"></ion-icon>
-      <ion-label>Plus</ion-label>
-    </ion-tab-button>
-
+    <ion-tab-button tab="tab1" href="/tabs/tab1"><ion-icon name="home-outline"></ion-icon><ion-label>Accueil</ion-label></ion-tab-button>
+    <ion-tab-button tab="tab2" href="/tabs/tab2"><ion-icon name="briefcase-outline"></ion-icon><ion-label>Projets</ion-label></ion-tab-button>
+    <ion-tab-button tab="tab3" href="/tabs/tab3"><ion-icon name="wallet-outline"></ion-icon><ion-label>Finances</ion-label></ion-tab-button>
+    <ion-tab-button tab="tab4" href="/tabs/tab4"><ion-icon name="people-outline"></ion-icon><ion-label>Équipe</ion-label></ion-tab-button>
+    <ion-tab-button tab="tab6" href="/tabs/tab6"><ion-icon name="chatbubbles-outline"></ion-icon><ion-label>Communauté</ion-label></ion-tab-button>
+    <ion-tab-button tab="tab5" href="/tabs/tab5"><ion-icon name="grid-outline"></ion-icon><ion-label>Espace</ion-label></ion-tab-button>
   </ion-tab-bar>
-
 </ion-tabs>
