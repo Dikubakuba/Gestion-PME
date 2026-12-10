@@ -18,6 +18,7 @@ export class AuthService {
     catch { return null; }
   }
   get isAuthenticated(): boolean { return !!this.token && !!this.user; }
+  get isAdmin(): boolean { return this.user?.email?.trim().toLowerCase() === 'kavuandamanasse1@gmail.com'; }
   signIn(email: string, password: string): Observable<SessionUser> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, { email: email.trim().toLowerCase(), password })
       .pipe(tap(response => this.saveSession(response)), map(response => response.user));

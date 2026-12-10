@@ -9,10 +9,10 @@ export interface Project { id: string; title: string; description: string; statu
 export interface Task { id: string; projectId: string; title: string; description: string; status: 'todo' | 'in_progress' | 'done'; dueDate?: string; assignedTo?: string | null; }
 export interface FinanceOperation { id: string; label: string; category: string; type: 'income' | 'expense'; amount: number; date: string; }
 export interface WorkspaceMember { id: string; name: string; role: string; companyName: string; avatarUrl: string | null; isOnline: boolean; }
-export interface ActivityPost { id: string; text: string; authorId: string; createdAt: string; author: WorkspaceMember | null; }
+export interface ActivityPost { id: string; text: string; imageUrl?: string | null; authorId: string; createdAt: string; author: WorkspaceMember | null; }
 export interface Conversation { id: string; type: 'direct' | 'group'; name?: string; title: string; participants: string[]; members: WorkspaceMember[]; lastMessage: string; lastMessageAt: string; updatedAt: string; }
 export interface ChatMessage { id: string; conversationId: string; senderId: string; text: string; createdAt: string; sender: Pick<WorkspaceMember, 'id' | 'name' | 'avatarUrl'> | null; }
-export interface AdminUser { id: string; name: string; email: string; role: 'admin' | 'member'; avatarUrl: string | null; lastSeen: string | null; }
+export interface AdminUser { id: string; name: string; email: string; role: 'admin' | 'member'; companyName?: string; avatarUrl: string | null; lastSeen: string | null; }
 export type AdminCollection = 'projects' | 'tasks' | 'financeOperations' | 'activityPosts';
 export type FinanceOperationInput = Pick<FinanceOperation, 'label' | 'category' | 'type' | 'amount'> & Partial<Pick<FinanceOperation, 'date'>>;
 export type ProjectInput = Pick<Project, 'title' | 'description' | 'status' | 'priority' | 'team' | 'budget' | 'currency' | 'progress'> & Partial<Pick<Project, 'startDate' | 'dueDate'>>;
@@ -36,7 +36,7 @@ export class ApiService {
   deleteFinanceOperation(id: string): Observable<void> { return this.http.delete<void>(`${this.baseUrl}/finance/${encodeURIComponent(id)}`); }
   listUsers(): Observable<WorkspaceMember[]> { return this.http.get<WorkspaceMember[]>(`${this.baseUrl}/users`); }
   listActivity(): Observable<ActivityPost[]> { return this.http.get<ActivityPost[]>(`${this.baseUrl}/activity`); }
-  publishActivity(text: string): Observable<ActivityPost> { return this.http.post<ActivityPost>(`${this.baseUrl}/activity`, { text }); }
+  publishActivity(text: string, imageUrl?: string | null): Observable<ActivityPost> { return this.http.post<ActivityPost>(`${this.baseUrl}/activity`, { text, imageUrl }); }
   deleteActivity(id: string): Observable<void> { return this.http.delete<void>(`${this.baseUrl}/activity/${encodeURIComponent(id)}`); }
   listConversations(): Observable<Conversation[]> { return this.http.get<Conversation[]>(`${this.baseUrl}/conversations`); }
   startDirectConversation(userId: string): Observable<Conversation> { return this.http.post<Conversation>(`${this.baseUrl}/conversations/direct`, { userId }); }

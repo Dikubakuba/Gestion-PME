@@ -45,7 +45,7 @@
         <p class="welcome-text">Voici la situation de votre entreprise.</p>
       </div>
 
-      <div class="profile-avatar" aria-label="Profil utilisateur">{{ initiales }}</div>
+      <div class="profile-avatar" aria-label="Photo de profil"><img *ngIf="auth.user?.avatarUrl; else initialsProfile" [src]="auth.user?.avatarUrl" [alt]="'Photo de ' + auth.user?.name"><ng-template #initialsProfile>{{ initiales }}</ng-template></div>
     </section>
 
     <!-- INDICATEUR GLOBAL -->
@@ -113,6 +113,21 @@
         </div>
       </div>
       <p *ngIf="finances.loadError" role="alert">{{ finances.loadError }} <ion-button fill="clear" size="small" (click)="finances.charger()">Réessayer</ion-button></p>
+    </section>
+
+    <section class="section-block community-feed">
+      <div class="section-heading"><div><h3>Actualités du service</h3><span>Publications visibles par les membres</span></div><ion-icon name="megaphone-outline"></ion-icon></div>
+      <form class="publication-composer" (ngSubmit)="publier()">
+        <textarea name="nouveauTexte" [(ngModel)]="nouveauTexte" maxlength="2000" placeholder="Partagez une actualité avec l’équipe…" aria-label="Texte de la publication" required></textarea>
+        <div class="composer-preview" *ngIf="imagePublication"><img [src]="imagePublication" alt="Aperçu de la publication"><button type="button" aria-label="Retirer l’image" (click)="imagePublication = null"><ion-icon name="close-circle-outline"></ion-icon></button></div>
+        <div class="composer-footer"><label class="attach-image"><input type="file" accept="image/*" (change)="choisirImagePublication($event)"><ion-icon name="image-outline"></ion-icon> Ajouter une image</label><button type="submit" [disabled]="!nouveauTexte.trim() || publicationEnCours">{{ publicationEnCours ? 'Publication…' : 'Publier' }}</button></div>
+        <p class="publication-error" *ngIf="publicationErreur" role="alert">{{ publicationErreur }}</p>
+      </form>
+      <article class="feed-post" *ngFor="let post of publications">
+        <header class="feed-author"><span class="author-avatar"><img *ngIf="post.author?.avatarUrl; else authorInitial" [src]="post.author?.avatarUrl" [alt]="'Photo de ' + nomAuteur(post)"><ng-template #authorInitial>{{ nomAuteur(post).charAt(0).toUpperCase() }}</ng-template></span><span class="author-identity"><strong>{{ nomAuteur(post) }}</strong><small>{{ post.author?.role === 'admin' ? 'Administration' : 'Membre' }}<ng-container *ngIf="post.author?.companyName"> · {{ post.author?.companyName }}</ng-container> · {{ post.createdAt | date:'dd/MM/yyyy à HH:mm' }}</small></span><ion-button *ngIf="post.authorId === auth.user?.id" fill="clear" color="medium" aria-label="Supprimer la publication" (click)="supprimerPublication(post)"><ion-icon slot="icon-only" name="trash-outline"></ion-icon></ion-button></header>
+        <p>{{ post.text }}</p><img *ngIf="post.imageUrl" class="post-image" [src]="post.imageUrl" alt="Image publiée par un membre">
+      </article>
+      <div class="feed-empty" *ngIf="publications.length === 0">Aucune actualité publiée pour le moment.</div>
     </section>
 
     <!-- PROJETS -->

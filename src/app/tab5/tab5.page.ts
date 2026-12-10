@@ -38,6 +38,7 @@ export class Tab5Page {
   }
 
   async agir(titre: string): Promise<void> {
+    if (titre === 'Administration') { await this.router.navigateByUrl('/tabs/admin'); return; }
     if (titre === 'Notifications') { this.notificationsEnabled = !this.notificationsEnabled; await this.toast(this.notificationsEnabled ? 'Notifications activées.' : 'Notifications désactivées.'); return; }
     if (titre === 'Facturation & paiements') { await this.router.navigateByUrl('/tabs/tab3'); return; }
     if (titre === 'Rôles et autorisations') { await this.router.navigateByUrl('/tabs/tab4'); return; }

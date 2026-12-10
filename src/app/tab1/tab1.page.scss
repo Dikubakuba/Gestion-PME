@@ -119,7 +119,18 @@ ion-toolbar {
   background: #dbeafe;
   color: #2563eb;
   font-weight: 800;
+  overflow: hidden;
 }
+.profile-avatar img { width:100%;height:100%;object-fit:cover; }
+.community-feed { grid-column:1 / -1; }
+.community-feed > .section-heading > ion-icon { color:#315bd6;font-size:22px; }
+.publication-composer,.feed-post { padding:15px;background:rgba(255,255,255,.8);border:1px solid #e8edf5;border-radius:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(30,50,90,.035);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px); }
+.publication-composer textarea { width:100%;min-height:76px;resize:vertical;padding:10px;border:0;outline:0;background:transparent;color:#25344d;font:inherit;font-size:13px; }
+.composer-footer { display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #edf0f5; }
+.attach-image { display:flex;align-items:center;gap:6px;color:#526b9c;font-size:11px;font-weight:700;cursor:pointer; }.attach-image input { display:none; }.attach-image ion-icon { font-size:18px; }
+.composer-footer > button { border:0;border-radius:10px;padding:9px 16px;background:#315bd6;color:white;font-size:11px;font-weight:750;cursor:pointer; }.composer-footer > button:disabled { opacity:.5;cursor:default; }
+.composer-preview { position:relative;margin:4px 0 12px; }.composer-preview img { display:block;width:100%;max-height:230px;object-fit:cover;border-radius:11px; }.composer-preview button { position:absolute;right:8px;top:8px;border:0;border-radius:50%;background:#fff;color:#26344b;font-size:22px; }
+.feed-post { padding:15px 16px; }.feed-author { display:flex;align-items:center;gap:10px; }.author-avatar { flex:none;width:37px;height:37px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#e8eeff;color:#315bd6;font-size:14px;font-weight:800; }.author-avatar img { width:100%;height:100%;object-fit:cover; }.author-identity { display:grid;gap:4px;flex:1;min-width:0; }.author-identity strong { color:#25344d;font-size:12px; }.author-identity small { color:#8792a7;font-size:10px;line-height:1.4; }.feed-post > p { color:#39475d;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }.post-image { display:block;width:100%;max-height:430px;object-fit:cover;border-radius:13px; }.feed-empty { padding:18px;text-align:center;color:#8792a7;font-size:12px;background:rgba(255,255,255,.65);border-radius:14px; }.publication-error { margin:7px 0 0;color:#bd4242;font-size:11px; }
 
 .overview-card {
   padding: 19px;
